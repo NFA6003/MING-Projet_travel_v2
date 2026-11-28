@@ -1,0 +1,3148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北密雪國公務誌｜臺美警消協力・北方打擊初始規劃會議（IPC）暨美式人文散策</title>
+
+  <!-- Google Fonts: Minimalist Americana Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF8F3',
+            linen: '#F3EFE6',
+            hairline: '#E5DFD3',
+            navy: '#162642',
+            crimson: '#9B2226',
+            bronze: '#A6834B',
+            slateink: '#475569',
+            lakes: '#3B586E',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Noto Serif TC"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- MapLibre GL JS v4.7.1 (Keyless Multi-Basemap Engine — NO Leaflet) -->
+  <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <style>
+    /* Refined Archival Scrollbar */
+    .editorial-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .editorial-scroll::-webkit-scrollbar-track {
+      background: #FAF8F3;
+    }
+    .editorial-scroll::-webkit-scrollbar-thumb {
+      background: #D5CCB8;
+      border-radius: 3px;
+    }
+    .editorial-scroll::-webkit-scrollbar-thumb:hover {
+      background: #A6834B;
+    }
+
+    /* Clean horizontal pill rail on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Anchor scroll offset below sticky editorial bar */
+    section[id] {
+      scroll-margin-top: 112px;
+    }
+
+    /* MapLibre Editorial Popup Overrides */
+    .maplibregl-popup-content {
+      border-radius: 8px !important;
+      border: 1px solid #E5DFD3 !important;
+      box-shadow: 0 12px 28px rgba(22, 38, 66, 0.14) !important;
+      background: #FFFFFF !important;
+      padding: 12px 14px !important;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif !important;
+    }
+    .maplibregl-popup-close-button {
+      color: #475569 !important;
+      font-size: 16px !important;
+      padding: 2px 7px !important;
+    }
+    .maplibregl-ctrl-group {
+      border: 1px solid #E5DFD3 !important;
+      box-shadow: 0 2px 8px rgba(22, 38, 66, 0.08) !important;
+    }
+
+    /* Interactive National-Park Style SVG Map Nodes */
+    .svg-pin {
+      cursor: pointer;
+    }
+    .svg-pin:hover .svg-pin-halo {
+      r: 13;
+      stroke-opacity: 0.95;
+    }
+    .svg-pin-text {
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Gentle Fade-in Animation */
+    @keyframes editorialFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: editorialFade 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-parchment text-[#1F2937] font-sans antialiased selection:bg-linen selection:text-navy overflow-x-hidden">
+
+  <!-- =========================================================================
+       1. STICKY EDITORIAL MASTHEAD BAR: 3 LIVE TIME-ZONE CLOCKS & NAVIGATION
+       ========================================================================= -->
+  <header class="sticky top-0 z-50 bg-navy text-parchment border-b border-bronze/50 shadow-sm">
+    <!-- Top Strip: Title + Live Monospace Clocks -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 border-b border-parchment/10">
+      <a href="#top" class="flex items-center justify-center lg:justify-start gap-2 group">
+        <span class="text-bronze text-xs">★</span>
+        <span class="font-mono text-[11px] sm:text-xs tracking-[0.14em] uppercase text-white font-medium group-hover:text-bronze transition">
+          NORTHERN STRIKE IPC · 北密雪國公務誌
+        </span>
+      </a>
+
+      <!-- Live 3-Zone Monospace Clocks -->
+      <div class="flex flex-wrap items-center justify-center lg:justify-end gap-x-3.5 gap-y-1 font-mono text-[11px]">
+        <div class="flex items-center gap-1.5">
+          <span class="text-bronze">臺北 TPE</span>
+          <span id="clock-tpe" class="text-white tabular-nums">--/-- --:--:--</span>
+        </div>
+        <span class="text-parchment/25">|</span>
+        <div class="flex items-center gap-1.5">
+          <span class="text-bronze">芝加哥 ORD</span>
+          <span class="text-parchment/60 hidden sm:inline">(CST -14h)</span>
+          <span id="clock-ord" class="text-white tabular-nums">--/-- --:--:--</span>
+        </div>
+        <span class="text-parchment/25">|</span>
+        <div class="flex items-center gap-1.5">
+          <span class="text-bronze">密西根 TVC</span>
+          <span class="text-parchment/60 hidden sm:inline">(EST -13h)</span>
+          <span id="clock-tvc" class="text-white tabular-nums">--/-- --:--:--</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Strip: Sticky Editorial Section Navigation -->
+    <nav class="bg-parchment/98 text-navy border-b border-hairline" aria-label="主導覽列">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-start sm:justify-center gap-1.5 sm:gap-7 overflow-x-auto no-scrollbar py-2.5">
+          <a href="#section-map" class="nav-link shrink-0 px-2.5 py-1 text-xs sm:text-[13px] font-medium text-navy border-b-2 border-crimson transition">
+            <span class="font-mono text-[10px] text-bronze mr-1">I</span>即時地圖
+          </a>
+          <a href="#section-journal" class="nav-link shrink-0 px-2.5 py-1 text-xs sm:text-[13px] font-medium text-slateink hover:text-navy border-b-2 border-transparent hover:border-bronze transition">
+            <span class="font-mono text-[10px] text-bronze mr-1">II</span>每日誌
+          </a>
+          <a href="#section-culture" class="nav-link shrink-0 px-2.5 py-1 text-xs sm:text-[13px] font-medium text-slateink hover:text-navy border-b-2 border-transparent hover:border-bronze transition">
+            <span class="font-mono text-[10px] text-bronze mr-1">III</span>北密人文與娛樂
+          </a>
+          <a href="#section-finance" class="nav-link shrink-0 px-2.5 py-1 text-xs sm:text-[13px] font-medium text-slateink hover:text-navy border-b-2 border-transparent hover:border-bronze transition">
+            <span class="font-mono text-[10px] text-bronze mr-1">IV</span>匯率與旅費精算
+          </a>
+          <a href="#section-checklist" class="nav-link shrink-0 px-2.5 py-1 text-xs sm:text-[13px] font-medium text-slateink hover:text-navy border-b-2 border-transparent hover:border-bronze transition">
+            <span class="font-mono text-[10px] text-bronze mr-1">V</span>雪地整備清單
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================================
+       2. EDITORIAL HERO MASTHEAD & ORIGINAL TAIWAN-US FIRE/POLICE CREST
+       ========================================================================= -->
+  <div id="top" class="bg-parchment pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-hairline">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
+      <!-- Original Minimalist Fine-Line SVG Crest -->
+      <div class="flex justify-center mb-6">
+        <svg viewBox="0 0 320 148" class="w-64 sm:w-72 h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="臺美警消協力典藏徽章">
+          <!-- Outer Olive / Laurel Wreath Arcs -->
+          <path d="M72 114 C48 86, 56 42, 92 22" stroke="#A6834B" stroke-width="1" stroke-linecap="round"/>
+          <path d="M248 114 C272 86, 264 42, 228 22" stroke="#A6834B" stroke-width="1" stroke-linecap="round"/>
+
+          <!-- Left Laurel Leaves -->
+          <g stroke="#A6834B" stroke-width="0.9" fill="#FAF8F3">
+            <path d="M66 98 C57 94, 56 85, 64 82 C69 87, 70 93, 66 98 Z"/>
+            <path d="M61 77 C52 72, 53 63, 61 61 C66 66, 66 72, 61 77 Z"/>
+            <path d="M65 56 C57 49, 59 41, 68 41 C72 47, 71 52, 65 56 Z"/>
+            <path d="M76 38 C70 30, 75 23, 83 25 C85 31, 83 36, 76 38 Z"/>
+          </g>
+
+          <!-- Right Laurel Leaves -->
+          <g stroke="#A6834B" stroke-width="0.9" fill="#FAF8F3">
+            <path d="M254 98 C263 94, 264 85, 256 82 C251 87, 250 93, 254 98 Z"/>
+            <path d="M259 77 C268 72, 267 63, 259 61 C254 66, 254 72, 259 77 Z"/>
+            <path d="M255 56 C263 49, 261 41, 252 41 C248 47, 249 52, 255 56 Z"/>
+            <path d="M244 38 C250 30, 245 23, 237 25 C235 31, 237 36, 244 38 Z"/>
+          </g>
+
+          <!-- American Liberty 5-Point Star Crown -->
+          <g fill="#A6834B">
+            <polygon points="160,5 162.4,12 169.8,12 163.8,16.4 166.1,23.5 160,19.1 153.9,23.5 156.2,16.4 150.2,12 157.6,12"/>
+            <polygon points="132,12 133.5,16.4 138.1,16.4 134.4,19.1 135.8,23.5 132,20.8 128.2,23.5 129.6,19.1 125.9,16.4 130.5,16.4" opacity="0.75"/>
+            <polygon points="188,12 189.5,16.4 194.1,16.4 190.4,19.1 191.8,23.5 188,20.8 184.2,23.5 185.6,19.1 181.9,16.4 186.5,16.4" opacity="0.75"/>
+          </g>
+
+          <!-- Central Medallion -->
+          <circle cx="160" cy="72" r="42" fill="#FFFFFF" stroke="#162642" stroke-width="1.3"/>
+          <circle cx="160" cy="72" r="36.5" fill="none" stroke="#A6834B" stroke-width="0.75" stroke-dasharray="2.2 2.2"/>
+          <line x1="160" y1="41" x2="160" y2="103" stroke="#E5DFD3" stroke-width="0.9"/>
+
+          <!-- Left Emblem: Fire Maltese Cross -->
+          <g transform="translate(127, 55)" stroke="#162642" stroke-width="1.15" stroke-linejoin="round" fill="none">
+            <path d="M12 0 L17 5 L14 12 L10 12 L7 5 Z"/>
+            <path d="M12 34 L17 29 L14 22 L10 22 L7 29 Z"/>
+            <path d="M-5 17 L0 12 L7 15 L7 19 L0 22 Z"/>
+            <path d="M29 17 L24 12 L17 15 L17 19 L24 22 Z"/>
+            <circle cx="12" cy="17" r="4.5" fill="#FAF8F3" stroke="#9B2226" stroke-width="1.15"/>
+            <circle cx="12" cy="17" r="1.6" fill="#9B2226" stroke="none"/>
+          </g>
+
+          <!-- Right Emblem: Police 5-Point Star Shield -->
+          <g transform="translate(169, 54)">
+            <path d="M12 2 L24 6 L23 19.5 C22.5 26.5, 17 31.5, 12 34.5 C7 31.5, 1.5 26.5, 1 19.5 L0 6 Z"
+                  fill="#FAF8F3" stroke="#162642" stroke-width="1.25" stroke-linejoin="round"/>
+            <path d="M12 5.2 L20.8 8.3 L20 18.8 C19.6 24.3, 15.5 28.3, 12 30.8 C8.5 28.3, 4.4 24.3, 4 18.8 L3.2 8.3 Z"
+                  fill="none" stroke="#A6834B" stroke-width="0.75"/>
+            <polygon points="12,10.5 13.8,15.3 19,15.3 14.8,18.3 16.4,23.2 12,20.2 7.6,23.2 9.2,18.3 5,15.3 10.2,15.3"
+                     fill="none" stroke="#162642" stroke-width="1.05"/>
+          </g>
+
+          <!-- Bottom Founding Motto Ribbon -->
+          <line x1="20" y1="126" x2="300" y2="126" stroke="#E5DFD3" stroke-width="0.8"/>
+          <text x="160" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.4" letter-spacing="1.2" fill="#162642">
+            TAIWAN–US FIRE &amp; POLICE PARTNERSHIP · NORTHERN STRIKE IPC
+          </text>
+        </svg>
+      </div>
+
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze mb-2.5">
+        Archival Field Dispatch &amp; Up North Companion
+      </p>
+
+      <h1 class="font-serif text-2xl sm:text-4xl lg:text-[40px] font-semibold text-navy leading-snug tracking-wide">
+        北密雪國公務誌｜臺美警消協力・北方打擊初始規劃會議（IPC）暨美式人文散策
+      </h1>
+
+      <p class="mt-3.5 font-mono text-xs sm:text-sm text-slateink tracking-wide">
+        2026.12.05 – 12.14 · 臺灣桃園 ⇄ 芝加哥 ⇄ 密西根格雷林營與特拉佛斯城
+      </p>
+
+      <!-- Editorial Epigraph -->
+      <div class="max-w-2xl mx-auto mt-6 py-4 border-t border-b border-bronze/40">
+        <p class="font-serif italic text-sm sm:text-base text-navy leading-relaxed">
+          “Steadfast in civic duty by day; unhurried among Northern Michigan’s lakes, brick lanes, and winter melodies by night.”
+        </p>
+        <p class="mt-1.5 text-xs text-slateink">
+          航班代號 <span class="font-mono text-navy font-medium">BR56 / AA3943 / AA3830 / BR55</span> · 策略：芝加哥機場中轉 1 晚 ＋ 連住特拉佛斯城市中心 6 晚免搬行李
+        </p>
+      </div>
+
+      <!-- 4 Minimal Editorial Summary Tiles -->
+      <div class="mt-7 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-hairline border border-hairline bg-white rounded-lg shadow-xs">
+        <div class="px-4 py-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-slateink">Mission Base</div>
+          <div class="mt-1 font-serif text-sm sm:text-base font-semibold text-navy">Camp Grayling, MI</div>
+          <div class="text-[11px] text-slateink mt-0.5">北方打擊初始規劃會議（IPC）</div>
+        </div>
+        <div class="px-4 py-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-slateink">Lodging Strategy</div>
+          <div class="mt-1 font-serif text-sm sm:text-base font-semibold text-navy">連住市中心 6 晚</div>
+          <div class="text-[11px] text-slateink mt-0.5">一次拆箱・步行逛 Front St</div>
+        </div>
+        <div class="px-4 py-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-slateink">Dual-Mode Atlas</div>
+          <div class="mt-1 font-serif text-sm sm:text-base font-semibold text-navy">25 處完整座標</div>
+          <div class="text-[11px] text-slateink mt-0.5">Google Maps ＋ 三軌全區圖台</div>
+        </div>
+        <div class="px-4 py-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-slateink">Per Diem &amp; FX</div>
+          <div class="mt-1 font-serif text-sm sm:text-base font-semibold text-navy">US$2,259（7 晚）</div>
+          <div class="text-[11px] text-slateink mt-0.5">內建主計總處最新匯率報支試算</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Editorial Toast Notification (Zero alert/confirm) -->
+  <div id="editorial-toast" role="status" aria-live="polite"
+       class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy text-parchment border border-bronze px-4 py-3 rounded-lg shadow-xl text-xs sm:text-sm flex items-center gap-2.5">
+    <span class="text-bronze font-serif text-base">★</span>
+    <span id="editorial-toast-text" class="tracking-wide">已更新地圖檢視</span>
+  </div>
+
+  <!-- =========================================================================
+       MAIN EDITORIAL FLOW
+       ========================================================================= -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20">
+
+    <!-- =======================================================================
+         SECTION I: DUAL-MODE INTERACTIVE MAP WORKBENCH (25 LOCATIONS, NO LEAFLET)
+         ======================================================================= -->
+    <section id="section-map" class="space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-navy">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">Section I · Dual-Mode Interactive Atlas</p>
+          <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-navy">
+            即時地圖與三軌高可靠度全區套圖平台
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slateink">
+            完整收錄芝加哥與密西根北部 25 處精確座標；支援 Google Maps 即時定位，以及 MapLibre GL、Google 跨區全景與 100% 離線手繪 SVG 三大引擎。
+          </p>
+        </div>
+
+        <!-- 3 Quick Route Launch Buttons -->
+        <div class="flex flex-wrap gap-2">
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Cherry+Capital+Airport,+727+Fly+Don%27t+Drive,+Traverse+City,+MI&destination=Camp+Grayling+Joint+Maneuver+Training+Center,+Grayling,+MI&travelmode=driving"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-hairline bg-white hover:border-navy text-xs font-medium text-navy transition">
+            <span class="w-2 h-2 rounded-full bg-crimson shrink-0"></span>
+            <span>TVC 機場 ➔ Camp Grayling (M-72 E)</span>
+          </a>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Downtown+Traverse+City,+MI&destination=Camp+Grayling+Joint+Maneuver+Training+Center,+Grayling,+MI&travelmode=driving"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-hairline bg-white hover:border-navy text-xs font-medium text-navy transition">
+            <span class="w-2 h-2 rounded-full bg-navy shrink-0"></span>
+            <span>TC 市中心 ➔ Camp Grayling (每日通勤)</span>
+          </a>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=O%27Hare+International+Airport,+Chicago,+IL&destination=Fashion+Outlets+of+Chicago,+5220+Fashion+Outlets+Way,+Rosemont,+IL&travelmode=driving"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-hairline bg-white hover:border-navy text-xs font-medium text-navy transition">
+            <span class="w-2 h-2 rounded-full bg-bronze shrink-0"></span>
+            <span>芝加哥 ORD ➔ Fashion Outlets</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Main Framed Map Workbench -->
+      <div class="bg-white border border-hairline rounded-xl shadow-sm overflow-hidden">
+
+        <!-- Category Filters & Search Bar -->
+        <div class="px-4 sm:px-6 py-3.5 bg-linen/70 border-b border-hairline flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="地點分類篩選">
+            <button onclick="setMapFilter('all')" data-filter="all"
+                    class="map-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-navy bg-navy text-white transition">
+              全部 <span class="font-mono text-[10px] opacity-80">(25)</span>
+            </button>
+            <button onclick="setMapFilter('mission')" data-filter="mission"
+                    class="map-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-hairline bg-white text-navy hover:border-navy transition">
+              公務航點 <span class="font-mono text-[10px] text-slateink">(4)</span>
+            </button>
+            <button onclick="setMapFilter('hotel')" data-filter="hotel"
+                    class="map-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-hairline bg-white text-navy hover:border-navy transition">
+              精選住宿 <span class="font-mono text-[10px] text-slateink">(6)</span>
+            </button>
+            <button onclick="setMapFilter('dining')" data-filter="dining"
+                    class="map-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-hairline bg-white text-navy hover:border-navy transition">
+              市區美食 <span class="font-mono text-[10px] text-slateink">(5)</span>
+            </button>
+            <button onclick="setMapFilter('culture_shop')" data-filter="culture_shop"
+                    class="map-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-hairline bg-white text-navy hover:border-navy transition">
+              北密藝文與血拼 <span class="font-mono text-[10px] text-slateink">(10)</span>
+            </button>
+          </div>
+
+          <div class="relative w-full lg:w-60">
+            <input id="atlas-search" type="text" oninput="renderDirectoryList()"
+                   placeholder="搜尋歌劇院、Interlochen、飯店..."
+                   class="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-hairline rounded-lg text-navy placeholder:text-slateink/60 focus:outline-none focus:border-navy transition" />
+            <svg class="w-3.5 h-3.5 text-slateink absolute left-2.5 top-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Split Workbench: Left Directory (5 cols) | Right Map Stage + Active Dossier (7 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-hairline">
+
+          <!-- LEFT: Scrollable 25-Location Directory -->
+          <div class="lg:col-span-5 flex flex-col order-2 lg:order-1">
+            <div class="px-4 py-2.5 bg-parchment border-b border-hairline flex items-center justify-between text-[11px] text-slateink">
+              <span>點選任一地標即同步地圖（目前顯示 <strong id="atlas-count" class="font-mono text-navy">25</strong> 處）</span>
+              <span class="font-mono">ORD · TVC · UP NORTH</span>
+            </div>
+            <div id="atlas-directory" class="editorial-scroll divide-y divide-hairline lg:h-[750px] lg:overflow-y-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- RIGHT: Map Viewport & Active Detail Dossier -->
+          <div id="map-stage-anchor" class="lg:col-span-7 flex flex-col order-1 lg:order-2 bg-white">
+
+            <!-- Primary Mode Switcher (Mode A vs Mode B) -->
+            <div class="px-4 sm:px-5 py-3 bg-parchment/80 border-b border-hairline flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex border border-hairline rounded-lg bg-white p-0.5">
+                <button id="btn-mode-a" onclick="switchPrimaryMode('modeA')"
+                        class="px-3 py-1.5 text-xs font-medium rounded-md bg-navy text-white transition">
+                  Mode A · Google Maps 即時檢視
+                </button>
+                <button id="btn-mode-b" onclick="switchPrimaryMode('modeB')"
+                        class="px-3 py-1.5 text-xs font-medium rounded-md text-slateink hover:text-navy transition">
+                  Mode B · 三軌全區套圖平台
+                </button>
+              </div>
+              <span id="stage-status-badge" class="font-mono text-[10px] uppercase tracking-wider text-bronze">
+                GOOGLE MAPS LIVE VIEW
+              </span>
+            </div>
+
+            <!-- Mode B Sub-Engine Toolbar -->
+            <div id="modeb-toolbar" class="hidden bg-linen/70 border-b border-hairline px-4 sm:px-5 py-3 space-y-2.5">
+              <!-- 3 Switchable Sub-Engines -->
+              <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Mode B 全區引擎選擇">
+                <button id="btn-eng-maplibre" onclick="switchModeBEngine('maplibre')"
+                        class="px-3 py-1.5 text-xs font-medium rounded-lg border border-navy bg-navy text-white transition">
+                  引擎一 · MapLibre GL 互動圖台
+                </button>
+                <button id="btn-eng-gmap-pano" onclick="switchModeBEngine('gmapPano')"
+                        class="px-3 py-1.5 text-xs font-medium rounded-lg border border-hairline bg-white text-navy hover:border-navy transition">
+                  引擎二 · Google Maps 跨區路線全景
+                </button>
+                <button id="btn-eng-svg" onclick="switchModeBEngine('svgAtlas')"
+                        class="px-3 py-1.5 text-xs font-medium rounded-lg border border-hairline bg-white text-navy hover:border-navy transition">
+                  引擎三 · 典藏手繪風 SVG（離線必顯）
+                </button>
+              </div>
+
+              <!-- Engine 1 Controls: 3 Basemaps + 3 FlyTo Buttons -->
+              <div id="ctrl-maplibre" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-hairline">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[10px] text-slateink uppercase">底圖：</span>
+                  <button onclick="setMapLibreBasemap('esri')" data-basemap="esri"
+                          class="ml-basemap-btn px-2 py-1 text-[11px] font-medium rounded border border-navy bg-navy text-white transition">
+                    Esri 典藏灰階
+                  </button>
+                  <button onclick="setMapLibreBasemap('osm')" data-basemap="osm"
+                          class="ml-basemap-btn px-2 py-1 text-[11px] font-medium rounded border border-hairline bg-white text-navy hover:border-navy transition">
+                    OpenStreetMap 標準
+                  </button>
+                  <button onclick="setMapLibreBasemap('usgs')" data-basemap="usgs"
+                          class="ml-basemap-btn px-2 py-1 text-[11px] font-medium rounded border border-hairline bg-white text-navy hover:border-navy transition">
+                    USGS 美國地形圖
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[10px] text-slateink uppercase">飛往：</span>
+                  <button onclick="flyMapLibreZone('chicago')" class="px-2 py-1 text-[11px] rounded border border-hairline bg-white hover:border-bronze text-navy transition">芝加哥 ORD</button>
+                  <button onclick="flyMapLibreZone('michigan')" class="px-2 py-1 text-[11px] rounded border border-hairline bg-white hover:border-bronze text-navy transition">北密 M-72 全線</button>
+                  <button onclick="flyMapLibreZone('tc_downtown')" class="px-2 py-1 text-[11px] rounded border border-hairline bg-white hover:border-bronze text-navy transition">特拉佛斯市中心</button>
+                </div>
+              </div>
+
+              <!-- Engine 2 Controls: 3 Google Corridor Views -->
+              <div id="ctrl-gmap-pano" class="hidden flex flex-wrap items-center gap-1.5 pt-2 border-t border-hairline">
+                <span class="font-mono text-[10px] text-slateink uppercase">全景廊道：</span>
+                <button onclick="setGooglePanoView('m72')" data-pano="m72"
+                        class="pano-btn px-2.5 py-1 text-[11px] font-medium rounded border border-navy bg-navy text-white transition">
+                  北密 M-72 自駕廊道
+                </button>
+                <button onclick="setGooglePanoView('tc_walk')" data-pano="tc_walk"
+                        class="pano-btn px-2.5 py-1 text-[11px] font-medium rounded border border-hairline bg-white text-navy hover:border-navy transition">
+                  特拉佛斯 Front St 步行圈
+                </button>
+                <button onclick="setGooglePanoView('chi_outlet')" data-pano="chi_outlet"
+                        class="pano-btn px-2.5 py-1 text-[11px] font-medium rounded border border-hairline bg-white text-navy hover:border-navy transition">
+                  芝加哥 ORD ⇄ Outlet 廊道
+                </button>
+              </div>
+
+              <!-- Engine 3 Controls: 3 Hand-Drawn SVG Regional Maps -->
+              <div id="ctrl-svg" class="hidden flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-hairline">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[10px] text-slateink uppercase">典藏圖幅：</span>
+                  <button onclick="setSvgView('michigan_corridor')" data-svgview="michigan_corridor"
+                          class="svg-view-btn px-2.5 py-1 text-[11px] font-medium rounded border border-navy bg-navy text-white transition">
+                    北密西根湖岸與 M-72 廊道
+                  </button>
+                  <button onclick="setSvgView('tc_downtown')" data-svgview="tc_downtown"
+                          class="svg-view-btn px-2.5 py-1 text-[11px] font-medium rounded border border-hairline bg-white text-navy hover:border-navy transition">
+                    特拉佛斯城市中心散策
+                  </button>
+                  <button onclick="setSvgView('chicago_corridor')" data-svgview="chicago_corridor"
+                          class="svg-view-btn px-2.5 py-1 text-[11px] font-medium rounded border border-hairline bg-white text-navy hover:border-navy transition">
+                    芝加哥歐海爾機場圈
+                  </button>
+                </div>
+                <span class="font-mono text-[10px] text-lakes">100% NATIVE SVG · 點擊座標連動</span>
+              </div>
+            </div>
+
+            <!-- Interactive Map Stage Viewport -->
+            <div class="relative w-full h-[370px] sm:h-[420px] bg-linen border-b border-hairline overflow-hidden">
+
+              <!-- VIEWPORT A: Google Maps Single-Location Live View -->
+              <div id="viewport-mode-a" class="w-full h-full relative">
+                <div id="gmap-a-loader" class="hidden absolute inset-0 z-10 bg-parchment/85 flex items-center justify-center gap-2 text-xs font-mono text-navy">
+                  <span class="w-4 h-4 border-2 border-navy border-t-bronze rounded-full animate-spin"></span>
+                  <span>LOCATING ON GOOGLE MAPS...</span>
+                </div>
+                <iframe id="gmap-a-iframe"
+                        title="Google Maps 即時檢視"
+                        class="w-full h-full border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                </iframe>
+              </div>
+
+              <!-- VIEWPORT B1: MapLibre GL Interactive Atlas -->
+              <div id="viewport-maplibre" class="hidden w-full h-full relative">
+                <div id="maplibre-canvas" class="w-full h-full"></div>
+
+                <!-- Graceful Fallback Banner -->
+                <div id="maplibre-fallback-banner" class="hidden absolute top-3 left-3 right-3 z-20 bg-white/95 border border-crimson/50 rounded-lg p-3 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                  <div class="text-navy">
+                    <strong class="text-crimson">圖磚或 WebGL 載入受限：</strong>
+                    <span id="maplibre-error-msg">偵測到目前環境無法順暢繪製底圖，可改切 OpenStreetMap 或使用 100% 離線典藏 SVG 向量圖。</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="setMapLibreBasemap('osm')" class="px-2.5 py-1 rounded border border-hairline bg-parchment text-navy hover:border-navy">切換 OSM</button>
+                    <button onclick="switchModeBEngine('svgAtlas')" class="px-2.5 py-1 rounded bg-navy text-white hover:bg-navy/90">改用典藏 SVG</button>
+                  </div>
+                </div>
+
+                <!-- MapLibre Legend -->
+                <div class="absolute bottom-3 left-3 z-10 bg-white/95 border border-hairline rounded-md px-2.5 py-1.5 shadow-sm flex flex-wrap items-center gap-2.5 text-[10px] text-navy">
+                  <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-navy inline-block"></i>公務航點</span>
+                  <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-bronze inline-block"></i>精選住宿</span>
+                  <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-crimson inline-block"></i>市區美食</span>
+                  <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-lakes inline-block"></i>北密藝文血拼</span>
+                </div>
+              </div>
+
+              <!-- VIEWPORT B2: Google Maps Cross-Region Panoramic Corridors -->
+              <div id="viewport-gmap-pano" class="hidden w-full h-full relative">
+                <div id="gmap-pano-loader" class="hidden absolute inset-0 z-10 bg-parchment/85 flex items-center justify-center gap-2 text-xs font-mono text-navy">
+                  <span class="w-4 h-4 border-2 border-navy border-t-bronze rounded-full animate-spin"></span>
+                  <span>LOADING REGIONAL CORRIDOR...</span>
+                </div>
+                <iframe id="gmap-pano-iframe"
+                        title="Google Maps 跨區路線全景"
+                        class="w-full h-full border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                </iframe>
+                <div class="absolute bottom-3 right-3 z-10">
+                  <a id="gmap-pano-ext-link" href="#" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-navy/95 text-parchment border border-bronze text-[11px] shadow hover:bg-navy transition">
+                    <span>另開全螢幕 Google 路線</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- VIEWPORT B3: Bespoke Interactive NPS-Style Hand-Drawn SVG Atlas -->
+              <div id="viewport-svg" class="hidden w-full h-full relative bg-[#F8F5EE] select-none">
+                <div id="svg-atlas-stage" class="w-full h-full">
+                  <!-- Populated dynamically by JS -->
+                </div>
+                <!-- Hover Tooltip -->
+                <div id="svg-hover-tip" class="hidden pointer-events-none absolute top-3 left-3 z-20 bg-navy/95 text-parchment border border-bronze rounded-md px-3 py-2 text-[11px] shadow-md max-w-[270px]">
+                  <div id="svg-tip-title" class="font-serif font-semibold text-white"></div>
+                  <div id="svg-tip-sub" class="text-[10px] text-bronze mt-0.5"></div>
+                </div>
+                <!-- Quick Switch to Mode A Button inside SVG Atlas -->
+                <button onclick="switchPrimaryMode('modeA')"
+                        class="absolute bottom-3 right-3 z-20 px-3 py-1.5 rounded-md bg-navy/95 text-parchment border border-bronze text-[11px] hover:bg-navy shadow transition">
+                  以 Google Maps 檢視目前選取點 ↗
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Location Editorial Detail Card -->
+            <div id="location-dossier" class="p-5 sm:p-6 flex-1 bg-white flex flex-col justify-between">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION II: DAILY MISSION & LEISURE JOURNAL (12/5 – 12/14, 2026)
+         ======================================================================= -->
+    <section id="section-journal" class="space-y-6">
+      <div class="pb-4 border-b border-navy flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">Section II · Daily Mission &amp; Leisure Journal</p>
+          <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-navy">
+            每日誌｜公務議程與北密冬夜散策（12/5 – 12/14）
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slateink">
+            同步標示美國當地與臺灣時間、航班班次、格雷林營各會場及避開公休日的市區行程；點擊任一地點標籤即跳回地圖定位。
+          </p>
+        </div>
+        <div class="font-mono text-[11px] text-navy bg-linen border border-hairline px-3 py-1.5 rounded-lg">
+          BR56 · AA3943 · AA3830 · BR55
+        </div>
+      </div>
+
+      <!-- Interactive Stage Filter Tabs -->
+      <div id="journal-filter-tabs" class="flex flex-wrap items-center gap-2 border-b border-hairline pb-4" role="tablist">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Journal Timeline Entries -->
+      <div id="journal-entries" class="space-y-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION III: NORTHERN MICHIGAN HUMANITIES & POP CULTURE FEATURE
+         ======================================================================= -->
+    <section id="section-culture" class="space-y-8">
+      <div class="pb-4 border-b border-navy flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">Section III · Up North Humanities &amp; Pop Culture</p>
+          <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-navy">
+            美式自由人文・北密流行與娛樂文化誌
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slateink">
+            深度聚焦密西根北部（Up North / Traverse City）：上篇凝視警消民防與小鎮民主精神，下篇盤點百年戲院、歌劇院、流行巨星搖籃與海明威的冬日娛樂版圖。
+          </p>
+        </div>
+
+        <!-- Chapter Switcher -->
+        <div class="inline-flex flex-wrap border border-hairline rounded-lg bg-white p-1 gap-1 self-start lg:self-auto" role="tablist">
+          <button onclick="setCultureChapter('all')" data-chapter="all"
+                  class="culture-tab-btn px-3 py-1.5 text-xs font-medium rounded-md bg-navy text-white transition">
+            全部篇章 (VI)
+          </button>
+          <button onclick="setCultureChapter('civic')" data-chapter="civic"
+                  class="culture-tab-btn px-3 py-1.5 text-xs font-medium rounded-md text-slateink hover:text-navy transition">
+            上篇：自由精神與警消民防 (I–III)
+          </button>
+          <button onclick="setCultureChapter('pop')" data-chapter="pop"
+                  class="culture-tab-btn px-3 py-1.5 text-xs font-medium rounded-md text-slateink hover:text-navy transition">
+            下篇：北密流行文化與娛樂 (IV–VI)
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Rich Editorial Essays Grid -->
+      <div id="culture-essays-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Curated Sidebar/Strip: Up North Culture Pocket Guide -->
+      <div class="bg-white border border-bronze/55 rounded-xl p-6 sm:p-7 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-hairline">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-bronze">Up North Culture Pocket Guide</span>
+            <h3 class="font-serif text-lg sm:text-xl font-semibold text-navy mt-0.5">
+              北密冬夜隨身娛樂清單 · 音樂、影劇與十二月現場貼士
+            </h3>
+          </div>
+          <span class="font-mono text-[11px] text-lakes">TRAVERSE CITY · INTERLOCHEN · UP NORTH</span>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Card 1: Road-Trip Soundtrack -->
+          <div class="p-4 rounded-lg bg-parchment border border-hairline hover:border-bronze transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[10px] font-mono text-crimson uppercase tracking-wider mb-1.5">
+                <span>01 · Road-Trip Soundtrack</span>
+                <span>M-72 公路歌單</span>
+              </div>
+              <h4 class="font-serif text-base font-semibold text-navy">雪原通勤必聽密西根之聲</h4>
+              <ul class="mt-2.5 space-y-1.5 text-xs text-slateink leading-relaxed">
+                <li><strong class="text-navy">Sufjan Stevens《Michigan》：</strong>Interlochen 校友致敬密西根的獨立民謠經典，冬雪晨駕極富詩意。</li>
+                <li><strong class="text-navy">Bob Seger《Night Moves》：</strong>底特律心臟地帶公路搖滾靈魂，奔馳在 M-72 松林間最對味。</li>
+                <li><strong class="text-navy">Motown Christmas 精選：</strong>Stevie Wonder、The Temptations 經典聖誕靈魂樂，暖化十二月寒氣。</li>
+              </ul>
+            </div>
+            <button onclick="jumpToLocation('interlochen')"
+                    class="mt-4 pt-2.5 border-t border-hairline text-left font-mono text-[11px] text-navy hover:text-crimson transition">
+              在地圖查看 Interlochen 藝術殿堂 →
+            </button>
+          </div>
+
+          <!-- Card 2: Reading & Cinema -->
+          <div class="p-4 rounded-lg bg-parchment border border-hairline hover:border-bronze transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[10px] font-mono text-navy uppercase tracking-wider mb-1.5">
+                <span>02 · Literary &amp; Screen</span>
+                <span>北密讀物與電影</span>
+              </div>
+              <h4 class="font-serif text-base font-semibold text-navy">海明威與大湖浪漫經典</h4>
+              <ul class="mt-2.5 space-y-1.5 text-xs text-slateink leading-relaxed">
+                <li><strong class="text-navy">Ernest Hemingway《The Nick Adams Stories》：</strong>海明威青年時期於北密 Walloon Lake 與 Horton Bay 的原鄉記憶，推薦到 Horizon Books 翻閱。</li>
+                <li><strong class="text-navy">《Somewhere in Time（似曾相識）》：</strong>1980 年克里斯多福·李維主演的穿越經典，實景拍攝於北密麥基諾島 Grand Hotel。</li>
+                <li><strong class="text-navy">《Breaking Bad》幕後淵源：</strong>金牌主創 Vince Gilligan 亦出身鄰近的 Interlochen 藝術營。</li>
+              </ul>
+            </div>
+            <button onclick="jumpToLocation('horizon_books')"
+                    class="mt-4 pt-2.5 border-t border-hairline text-left font-mono text-[11px] text-navy hover:text-crimson transition">
+              在地圖查看 Horizon Books 獨立書店 →
+            </button>
+          </div>
+
+          <!-- Card 3: December Live Nights -->
+          <div class="p-4 rounded-lg bg-parchment border border-hairline hover:border-bronze transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[10px] font-mono text-bronze uppercase tracking-wider mb-1.5">
+                <span>03 · December Live Nights</span>
+                <span>十二月現場演出</span>
+              </div>
+              <h4 class="font-serif text-base font-semibold text-navy">特拉佛斯夜間現場活動貼士</h4>
+              <ul class="mt-2.5 space-y-1.5 text-xs text-slateink leading-relaxed">
+                <li><strong class="text-navy">City Opera House 聖誕季：</strong>百年維多利亞歌劇院 12 月常舉辦 <em>A Magical Motown Christmas</em> 與百老匯聲樂夜。</li>
+                <li><strong class="text-navy">State Theatre 經典銀幕：</strong>非營利百年戲院，週六保留 25 美分經典晨場，晚間票價親民配奶油爆米花。</li>
+                <li><strong class="text-navy">The Alluvion &amp; Music House：</strong>市區 Commongrounds 內的 The Alluvion 主打爵士與獨立樂團現場，另可順訪 1870s–1930s 自動演奏機博物館。</li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-hairline flex items-center justify-between font-mono text-[11px]">
+              <button onclick="jumpToLocation('city_opera')" class="text-navy hover:text-crimson transition">City Opera House →</button>
+              <button onclick="jumpToLocation('state_theatre')" class="text-navy hover:text-crimson transition">State Theatre →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION IV: OFFICIAL EXCHANGE RATE, BANK OF TAIWAN LOOKUP & BUDGET ENGINE
+         ======================================================================= -->
+    <section id="section-finance" class="space-y-8">
+      <div class="pb-4 border-b border-navy flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">Section IV · Official FX Rules &amp; Per Diem Ledger</p>
+          <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-navy">
+            匯率換算、臺灣銀行牌告查詢與公務旅費精算
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slateink">
+            依行政院主計總處《國外出差旅費報支要點》最新規定建置，上方匯率一經修改，下方七晚住宿與餐飲血拼結餘即刻同步重算。
+          </p>
+        </div>
+        <div class="font-mono text-xs text-navy bg-linen border border-hairline px-3.5 py-2 rounded-lg">
+          目前套用匯率：<strong id="fx-active-badge" class="text-crimson">1 USD = 34.00 TWD</strong>
+        </div>
+      </div>
+
+      <!-- PART A: Official Regulatory Reference + Bank of Taiwan Lookup + Bi-Directional Converter -->
+      <div class="bg-white border border-hairline rounded-xl p-5 sm:p-8 shadow-sm space-y-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-hairline">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-bronze">Part A · 行政院主計總處《國外出差旅費報支要點》最新修正規定</span>
+            <h3 class="font-serif text-lg sm:text-xl font-semibold text-navy mt-0.5">公務出差美元報支匯率認定原則與雙向換算</h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-crimson/8 border border-crimson/25 text-[11px] font-medium text-crimson">
+            ★ 現行無單據一律採臺銀「現金」賣出匯價
+          </span>
+        </div>
+
+        <!-- Two-Column Regulatory Reference Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Scenario 1 -->
+          <div class="p-5 rounded-lg bg-parchment border border-hairline border-l-4 border-l-navy space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] font-semibold text-navy uppercase tracking-wider">情境一｜有匯率證明（優先適用）</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-navy text-white">PRIORITY</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slateink leading-relaxed">
+              出差人員於<strong class="text-navy">奉派出差日前 15 日至返國之日期間</strong>有辦理美元結匯，並檢附結匯水單或其他匯率證明（如實體刷卡帳單）者，應以<strong class="text-navy">其實際結匯匯率</strong>為依據辦理報支。
+            </p>
+            <div class="pt-2 border-t border-hairline font-mono text-[11px] text-navy">
+              本案檢附有效區間：<strong class="text-crimson">2026/11/20 ～ 2026/12/14</strong>
+            </div>
+          </div>
+
+          <!-- Scenario 2 -->
+          <div class="p-5 rounded-lg bg-parchment border border-hairline border-l-4 border-l-crimson space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] font-semibold text-crimson uppercase tracking-wider">情境二｜無匯率證明（臺銀現金賣出基準）</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-crimson text-white">CASH SELLING</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slateink leading-relaxed">
+              未辦理結匯或無法提出匯率證明者，一律以<strong class="text-navy">奉派出差日前一日</strong>（如逢假日往前順推）臺灣銀行<strong class="text-crimson">賣出「現金」美元參考匯價</strong>為依據辦理報支。
+            </p>
+            <div class="pt-2 border-t border-hairline flex flex-wrap items-center justify-between gap-1 text-[11px]">
+              <span class="font-mono text-navy">本案基準日：<strong class="text-crimson">2026/12/04（週五）</strong></span>
+              <span class="text-crimson font-medium">※ 最新規定統一為「現金」匯價，非舊制即期匯價</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bank of Taiwan Official Lookup Bar + Live Market Indicative Fetch -->
+        <div class="p-4 sm:p-5 rounded-lg bg-linen/75 border border-hairline flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="font-serif text-base font-semibold text-navy">臺灣銀行牌告匯率快捷查詢區</div>
+            <p class="text-xs text-slateink">
+              核銷前請直接至臺灣銀行官網查閱並截圖存證；亦可一鍵擷取國際市場參考匯率供行前估算使用。
+            </p>
+            <p id="market-rate-status" class="font-mono text-[11px] text-lakes hidden"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="https://rate.bot.com.tw/xrt?Lang=zh-TW" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-navy hover:bg-navy/90 text-white text-xs font-medium transition">
+              <span>臺灣銀行即時牌告匯率</span>
+              <span>↗</span>
+            </a>
+            <a href="https://rate.bot.com.tw/xrt/history?lang=zh-tw" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-navy bg-white hover:bg-parchment text-navy text-xs font-medium transition">
+              <span>歷史牌告（查 2026/12/4 現金賣出）</span>
+              <span>↗</span>
+            </a>
+            <button id="btn-fetch-market" type="button" onclick="fetchMarketIndicativeRate()"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-bronze bg-parchment hover:bg-white text-navy text-xs font-medium transition">
+              <span id="fetch-rate-label">擷取國際參考匯率</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Bi-Directional USD ⇄ TWD Converter -->
+        <div class="border border-hairline rounded-lg p-5 space-y-5 bg-parchment/45">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="font-serif text-base font-semibold text-navy">互動式雙向匯率換算器（USD ⇄ TWD）</h4>
+              <p class="text-xs text-slateink mt-0.5">輸入自訂結匯水單匯率或切換模擬基準，即時換算並聯動下方旅費精算器。</p>
+            </div>
+            <!-- Quick Rate Presets -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="applyFxPreset(34.00, 'estimate')" data-fxpreset="estimate"
+                      class="fx-preset-btn px-2.5 py-1.5 text-xs font-medium rounded-md border border-navy bg-navy text-white transition">
+                概算表基準 (34.00)
+              </button>
+              <button type="button" onclick="applyFxPreset(32.85, 'bot_sim')" data-fxpreset="bot_sim"
+                      class="fx-preset-btn px-2.5 py-1.5 text-xs font-medium rounded-md border border-hairline bg-white text-navy hover:border-navy transition">
+                模擬臺銀現金賣出 (32.85)
+              </button>
+              <button type="button" onclick="focusCustomFx()" data-fxpreset="custom"
+                      class="fx-preset-btn px-2.5 py-1.5 text-xs font-medium rounded-md border border-hairline bg-white text-navy hover:border-navy transition">
+                自訂結匯水單匯率
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Numeric Input Controls -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div>
+              <label for="fx-rate-input" class="block font-mono text-[11px] uppercase tracking-wider text-slateink mb-1.5">
+                核銷匯率 (1 USD = ? TWD)
+              </label>
+              <input id="fx-rate-input" type="number" step="0.005" min="1" max="100" value="34.00"
+                     oninput="onRateInputChanged()"
+                     class="w-full px-3.5 py-2.5 rounded-lg border border-navy/40 bg-white font-mono text-base font-semibold text-crimson focus:outline-none focus:border-navy" />
+            </div>
+
+            <div>
+              <label for="fx-usd-input" class="block font-mono text-[11px] uppercase tracking-wider text-slateink mb-1.5">
+                美元金額 (USD $)
+              </label>
+              <input id="fx-usd-input" type="number" step="0.1" min="0" value="2259"
+                     oninput="onUsdInputChanged()"
+                     class="w-full px-3.5 py-2.5 rounded-lg border border-hairline bg-white font-mono text-base font-semibold text-navy focus:outline-none focus:border-navy" />
+            </div>
+
+            <div>
+              <label for="fx-twd-input" class="block font-mono text-[11px] uppercase tracking-wider text-slateink mb-1.5">
+                折合新臺幣 (TWD NT$)
+              </label>
+              <input id="fx-twd-input" type="number" step="1" min="0" value="76806"
+                     oninput="onTwdInputChanged()"
+                     class="w-full px-3.5 py-2.5 rounded-lg border border-hairline bg-white font-mono text-base font-semibold text-navy focus:outline-none focus:border-navy" />
+            </div>
+          </div>
+
+          <!-- Quick Key Trip Amount Chips -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-hairline">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-slateink">快速代入本案額度：</span>
+            <button type="button" onclick="setConverterUsd(339, '芝加哥日支生活費')"
+                    class="px-2.5 py-1 rounded border border-hairline bg-white hover:border-navy text-xs font-mono text-navy transition">
+              US$339 芝加哥日支
+            </button>
+            <button type="button" onclick="setConverterUsd(320, '密西根日支生活費')"
+                    class="px-2.5 py-1 rounded border border-hairline bg-white hover:border-navy text-xs font-mono text-navy transition">
+              US$320 密西根日支
+            </button>
+            <button type="button" onclick="setConverterUsd(2259, '7晚住宿期間生活費')"
+                    class="px-2.5 py-1 rounded border border-hairline bg-white hover:border-navy text-xs font-mono text-navy transition">
+              US$2,259 7晚生活費
+            </button>
+            <button type="button" onclick="setConverterUsd(2648.4, '全案外匯總額（含返程＋補助）')"
+                    class="px-2.5 py-1 rounded border border-hairline bg-white hover:border-navy text-xs font-mono text-navy transition">
+              US$2,648.4 外匯總額
+            </button>
+          </div>
+
+          <p class="text-[11px] text-slateink">
+            ※ 備註：國際市場參考匯率僅供行前概估，正式核銷務必以「個人實際結匯水單／刷卡帳單」或「2026/12/4 臺灣銀行美元現金賣出牌告收盤價」為準。
+          </p>
+        </div>
+      </div>
+
+      <!-- PART B: Live Synced 7-Night Lodging & Shopping Buffer Estimator -->
+      <div class="bg-white border border-hairline rounded-xl p-5 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-6 border-b border-hairline">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-bronze">Part B · Live-Synced Lodging &amp; Leisure Estimator</span>
+            <h3 class="font-serif text-lg sm:text-xl font-semibold text-navy mt-0.5">七晚住宿搭配與餐飲血拼結餘即時精算器</h3>
+          </div>
+          <span class="font-mono text-xs text-lakes">自動連動上方匯率 (<span id="partb-rate-inline">34.00</span>)</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left: Hotel Option Selectors -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="font-serif text-base font-semibold text-navy">一、芝加哥中轉住宿（美中 12/5，1 晚）</h4>
+                <span class="font-mono text-[11px] text-slateink">日支額度 US$339</span>
+              </div>
+              <div id="budget-chi-selector" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="font-serif text-base font-semibold text-navy">二、特拉佛斯城市中心（美東 12/6–12/12，連住 6 晚）</h4>
+                <span class="font-mono text-[11px] text-slateink">日支額度 US$320 × 6</span>
+              </div>
+              <div id="budget-tc-selector" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="bg-parchment border border-hairline rounded-lg p-4 text-xs text-slateink leading-relaxed">
+              <strong class="text-navy font-mono uppercase text-[10px] tracking-wider block mb-1">Accounting Summary · 其他核實編列項目</strong>
+              本精算聚焦外匯生活費（7 晚 US$2,259 ＋ 返程無住宿 3 日 30% 計支 US$299.4 ＋ 15 日內綜合補助 US$90 ＝ <strong>US$2,648.4</strong>）。機票（NT$95,000）、ESTA 與國際駕照規費（NT$1,750）、出差綜合險（NT$283）、行動上網（NT$1,000）及當地四驅租車與油資（由本署相關業務費核實報支）皆另行支應。
+            </div>
+          </div>
+
+          <!-- Right: Live Synced Ledger Display -->
+          <div class="lg:col-span-5">
+            <div class="h-full bg-parchment border border-navy/25 rounded-xl p-6 flex flex-col justify-between space-y-6">
+              <div class="space-y-5">
+                <div class="flex items-center justify-between border-b border-hairline pb-3">
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-navy">Live Per Diem Ledger</span>
+                  <span id="budget-tier-label" class="font-mono text-[11px] text-bronze font-semibold">穩健商務配置</span>
+                </div>
+
+                <!-- Dynamic Allowances Based on Active FX -->
+                <div class="space-y-2 text-xs bg-white border border-hairline rounded-lg p-3.5">
+                  <div class="flex justify-between items-center">
+                    <span class="text-slateink">7 晚住宿期生活費（US$2,259）</span>
+                    <span id="ledger-allow7n-twd" class="font-mono font-semibold text-navy tabular-nums">NT$76,806</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-slateink">全案外匯總額（US$2,648.4）</span>
+                    <span id="ledger-allowtotal-twd" class="font-mono font-semibold text-navy tabular-nums">NT$90,046</span>
+                  </div>
+                </div>
+
+                <!-- Hotel Total vs Remaining Buffer -->
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <div class="text-[11px] text-slateink">所選 7 晚飯店總計</div>
+                    <div id="ledger-hotel-twd" class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-navy tabular-nums">NT$25,409</div>
+                    <div id="ledger-hotel-usd" class="font-mono text-xs text-slateink tabular-nums">≈ US$747</div>
+                  </div>
+                  <div class="border-l border-hairline pl-4">
+                    <div class="text-[11px] text-slateink">餐飲＋伴手禮＋血拼結餘</div>
+                    <div id="ledger-buffer-twd" class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-crimson tabular-nums">NT$51,397</div>
+                    <div id="ledger-buffer-usd" class="font-mono text-xs text-slateink tabular-nums">≈ US$1,512</div>
+                  </div>
+                </div>
+
+                <!-- Visual Progress Bar -->
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-navy font-medium">住宿費佔 7 晚生活費比例</span>
+                    <span id="ledger-pct-text" class="font-mono font-semibold text-navy tabular-nums">33.1%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-hairline rounded-full overflow-hidden">
+                    <div id="ledger-progress-bar" class="h-full bg-navy border-r-2 border-bronze transition-all duration-500" style="width: 33.1%;"></div>
+                  </div>
+                  <div class="flex justify-between font-mono text-[10px] text-slateink">
+                    <span>LODGING SHARE</span>
+                    <span>DINING &amp; SHOPPING BUFFER (<span id="ledger-remain-pct">66.9%</span>)</span>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-hairline flex justify-between items-center text-xs">
+                  <span class="text-navy font-medium">加計返程與綜合補助總結餘</span>
+                  <span id="ledger-grand-remain" class="font-mono text-crimson font-semibold tabular-nums">NT$64,637 (US$1,901)</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-hairline grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="jumpToBudgetHotel('chi')"
+                        class="px-3 py-2 text-xs font-medium border border-hairline bg-white hover:border-navy text-navy rounded-lg transition">
+                  檢視芝加哥飯店 →
+                </button>
+                <button type="button" onclick="jumpToBudgetHotel('tc')"
+                        class="px-3 py-2 text-xs font-medium border border-hairline bg-white hover:border-navy text-navy rounded-lg transition">
+                  檢視密西根飯店 →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION V: WINTER & OFFICIAL REIMBURSEMENT CHECKLIST (12 ITEMS)
+         ======================================================================= -->
+    <section id="section-checklist" class="space-y-6">
+      <div class="pb-4 border-b border-navy flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">Section V · Winter &amp; Reimbursement Readiness</p>
+          <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-navy">
+            雪地整備清單與公務核銷檢核（12 項）
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slateink">
+            涵蓋證件報帳、冬季四驅雪地自駕與商務血拼關鍵節點，勾選紀錄自動儲存於瀏覽器；全數勾選自動解鎖典藏銅金印記。
+          </p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-slateink">Progress</div>
+            <div id="readiness-counter" class="font-mono text-sm font-semibold text-navy tabular-nums">0 / 12 (0%)</div>
+          </div>
+          <button id="btn-reset-readiness" type="button" onclick="handleReadinessReset()"
+                  class="px-3 py-1.5 text-xs border border-hairline bg-white hover:border-crimson hover:text-crimson text-slateink rounded-lg transition">
+            重設清單
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 bg-hairline rounded-full overflow-hidden">
+        <div id="readiness-bar" class="h-full bg-bronze transition-all duration-500" style="width: 0%;"></div>
+      </div>
+
+      <!-- Unlocked Bronze-Gold Seal: MISSION READY · 整備完畢 -->
+      <div id="mission-ready-seal" class="hidden fade-in bg-navy text-parchment border border-bronze rounded-xl p-6 flex flex-col sm:flex-row items-center gap-5 shadow-md">
+        <div class="shrink-0">
+          <svg viewBox="0 0 100 100" class="w-20 h-20" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MISSION READY 整備完畢印記">
+            <circle cx="50" cy="50" r="46" stroke="#A6834B" stroke-width="1.5"/>
+            <circle cx="50" cy="50" r="40" stroke="#A6834B" stroke-width="0.8" stroke-dasharray="3 2"/>
+            <polygon points="50,16 53.5,26.5 64.5,26.5 55.6,33 59,43.5 50,37 41,43.5 44.4,33 35.5,26.5 46.5,26.5" fill="#A6834B"/>
+            <text x="50" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.4" letter-spacing="1" fill="#FAF8F3">MISSION READY</text>
+            <text x="50" y="74" text-anchor="middle" font-family="Noto Serif TC, serif" font-size="9.5" fill="#A6834B">整備完畢</text>
+          </svg>
+        </div>
+        <div class="text-center sm:text-left">
+          <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">★ 12 / 12 Verified · Heritage Bronze-Gold Seal</div>
+          <h3 class="mt-1 font-serif text-xl sm:text-2xl text-white">MISSION READY · 整備完畢</h3>
+          <p class="mt-1.5 text-xs sm:text-sm text-parchment/85 leading-relaxed">
+            公務報支匯率憑據、密西根大湖冬季四驅自駕裝備，以及格雷林營通行與芝加哥壓軸轉機安排皆已就緒。預祝北方打擊初始規劃會議（IPC）順利圓滿，北密之行平安愉快！
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Editorial Columns -->
+      <div id="readiness-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER: ARCHIVAL COLOPHON
+       ========================================================================= -->
+  <footer class="mt-16 bg-navy text-parchment/80 border-t-4 border-bronze">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-parchment/15">
+        <div>
+          <div class="font-serif text-lg sm:text-xl text-white tracking-wide">
+            北密雪國公務誌｜臺美警消協力・北方打擊初始規劃會議（IPC）暨美式人文散策
+          </div>
+          <p class="mt-1.5 font-mono text-[11px] text-bronze tracking-wider">
+            TAIWAN–US FIRE &amp; POLICE PARTNERSHIP · NORTHERN STRIKE IPC · CAMP GRAYLING &amp; TRAVERSE CITY, MI
+          </p>
+        </div>
+        <div class="font-mono text-[11px] text-parchment/70 md:text-right space-y-1">
+          <div>出國期程：2026/12/05 – 2026/12/14（臺灣時間 10 日）</div>
+          <div>航班代號：BR56 · AA3943 · AA3830 · BR55</div>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-parchment/60">
+        <p>本手冊依公務預定行程、經費概算及最新報支要點編整；實際航班時刻、冬季雪況與演藝節目請以各官網最新公告為準。</p>
+        <p class="font-serif italic text-bronze">Safe journeys across the Great Lakes — Up North &amp; beyond.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       APPLICATION JAVASCRIPT
+       ========================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. 25 CURATED AUTHENTIC LOCATIONS (EXACT COORDINATES & OFFICIAL LINKS)
+    // =========================================================================
+    const LOCATIONS = [
+      // --- 公務航點 (4) ---
+      {
+        id: 'ord',
+        nameZh: '芝加哥歐海爾國際機場（ORD）',
+        nameEn: "Chicago O'Hare International Airport",
+        category: 'mission',
+        region: 'chicago',
+        lat: 41.9742,
+        lng: -87.9073,
+        mapQuery: "O'Hare International Airport, Chicago, IL",
+        address: "10000 W Balmoral Ave, Chicago, IL 60666",
+        scheduleTag: "12/5 BR56 抵 T5 · 12/6 AA3943 T3 飛 · 12/12 BR55 T5 返臺",
+        hours: "24 小時營運（回程長榮 BR55 約 20:30 開櫃）",
+        closedAlert: "",
+        note: "去程 12/5 19:35 抵第五航站通關過夜（中轉 13 小時 29 分），隔晨 09:04 自第三航站搭美航 AA3943；回程 12/12 17:24 落地提領行李，轉機 6 小時 06 分，須搭機場捷運 ATS 至第五航站報到託運。",
+        website: "https://www.flychicago.com/ohare/home/pages/default.aspx"
+      },
+      {
+        id: 'tvc',
+        nameZh: '特拉佛斯城櫻桃之都機場（TVC）',
+        nameEn: "Cherry Capital Airport",
+        category: 'mission',
+        region: 'michigan',
+        lat: 44.7414,
+        lng: -85.5822,
+        mapQuery: "Cherry Capital Airport, 727 Fly Don't Drive, Traverse City, MI",
+        address: "727 Fly Don't Drive, Traverse City, MI 49686",
+        scheduleTag: "12/6 11:31 抵機場取車 · 12/12 14:15 還車報到",
+        hours: "單一主航廈・一樓行李區旁步行取還車（免搭接駁車）",
+        closedAlert: "",
+        note: "主流租車品牌櫃檯皆位於一樓行李提領區旁，步行 2 分鐘即達停車場。冬季取四驅 SUV 務必確認備妥雪刷、除冰刮刀、防凍雨刷水與胎紋，12/12 滿油還車後領取 Final Receipt。",
+        website: "http://www.tvcairport.com/"
+      },
+      {
+        id: 'camp_grayling',
+        nameZh: '格雷林營主門（Camp Grayling / BLDG 3）',
+        nameEn: "Camp Grayling Main Gate & BLDG 3",
+        category: 'mission',
+        region: 'michigan',
+        lat: 44.6331,
+        lng: -84.7436,
+        mapQuery: "Camp Grayling Joint Maneuver Training Center, Grayling, MI",
+        address: "Howe Rd & M-72, Grayling, MI 49739",
+        scheduleTag: "12/6–12/11 北方打擊初始規劃會議（IPC）主會場",
+        hours: "會場涵蓋 BLDG 3 / 353 / 353B / 601 / 641",
+        closedAlert: "大門入營須備妥護照、美方邀請函／基地通行許可與租車合約",
+        note: "北方打擊初始規劃會議（IPC）核心會場。自特拉佛斯城市中心經 M-72 E 晴朗車程約 50–55 分鐘，十二月降雪或結冰路面請預留 75–90 分鐘並留意 17:00 天黑後黑冰與鹿群。",
+        website: "https://www.facebook.com/campgraylingmi/"
+      },
+      {
+        id: 'camp_grayling_north',
+        nameZh: '格雷林營北側訓練區',
+        nameEn: "Camp Grayling North Area",
+        category: 'mission',
+        region: 'michigan',
+        lat: 44.7820,
+        lng: -84.6680,
+        mapQuery: "Camp Grayling North Training Area, MI",
+        address: "North Camp Grayling Range Area, Grayling, MI",
+        scheduleTag: "營區北側跨部會訓練與演訓場域範圍",
+        hours: "依美方議程安排與引導進出",
+        closedAlert: "軍事管制區域，須配合基地安全與車輛通行規範",
+        note: "格雷林營北側廣闊之跨部會演訓與聯合機動場域，冬季白雪覆蓋北密松林，為北方打擊演習跨領域協同之重要地理節點。",
+        website: "https://www.facebook.com/campgraylingmi/"
+      },
+
+      // --- 精選住宿 (6) ---
+      {
+        id: 'hilton_ord',
+        nameZh: '芝加哥歐海爾機場希爾頓酒店',
+        nameEn: "Hilton Chicago O'Hare Airport",
+        category: 'hotel',
+        region: 'chicago',
+        hotelZone: 'chi',
+        priceTotalTWD: 12105,
+        priceLabel: "約 NT$12,105 / 晚",
+        lat: 41.9781,
+        lng: -87.9047,
+        mapQuery: "Hilton Chicago O'Hare Airport, Chicago, IL",
+        address: "10000 W Balmoral Ave, Chicago, IL 60666",
+        scheduleTag: "12/5 芝加哥過夜（航廈地下連通・零接駁最安全）",
+        hours: "24 小時櫃檯・地下連通道直通 T1–T3",
+        closedAlert: "",
+        note: "直接位於歐海爾航廈群內，下機搭 ATS 抵達即可入住，隔晨不必踏出戶外受凍即可步行前往第三航站搭美航早班機。",
+        website: "https://www.hilton.com/en/hotels/chiohhh-hilton-chicago-ohare-airport/"
+      },
+      {
+        id: 'hgi_ord',
+        nameZh: '芝加哥歐海爾機場希爾頓花園酒店',
+        nameEn: "Hilton Garden Inn Chicago O'Hare Airport",
+        category: 'hotel',
+        region: 'chicago',
+        hotelZone: 'chi',
+        priceTotalTWD: 7800,
+        priceLabel: "約 NT$7,800 / 晚（估）",
+        lat: 41.9994,
+        lng: -87.8617,
+        mapQuery: "Hilton Garden Inn Chicago O'Hare Airport, Des Plaines, IL",
+        address: "2930 S River Rd, Des Plaines, IL 60018",
+        scheduleTag: "12/5 芝加哥過夜（免費機場接駁・品質平衡）",
+        hours: "24 小時櫃檯・附免費機場接駁車",
+        closedAlert: "",
+        note: "提供免費機場接駁車、現代整潔客房、館內餐廳與室內泳池，在安全性、舒適度與住宿費控管間表現均衡。",
+        website: "https://www.hilton.com/en/hotels/ordchgi-hilton-garden-inn-chicago-ohare-airport/"
+      },
+      {
+        id: 'fourpoints_ord',
+        nameZh: '芝加哥歐海爾機場福朋喜來登酒店',
+        nameEn: "Four Points by Sheraton Chicago O'Hare Airport",
+        category: 'hotel',
+        region: 'chicago',
+        hotelZone: 'chi',
+        priceTotalTWD: 5383,
+        priceLabel: "約 NT$5,383 / 晚",
+        lat: 41.9616,
+        lng: -87.8768,
+        mapQuery: "Four Points by Sheraton Chicago O'Hare Airport, Schiller Park, IL",
+        address: "10249 W Irving Park Rd, Schiller Park, IL 60176",
+        scheduleTag: "12/5 芝加哥精省首選（免費接駁）",
+        hours: "24 小時櫃檯・附免費機場接駁車",
+        closedAlert: "",
+        note: "萬豪集團體系商務旅館，房價實惠且附免費機場接駁巴士、餐廳與健身房，為去程過夜最省荷包之連鎖首選。",
+        website: "https://www.marriott.com/en-us/hotels/chifp-four-points-chicago-ohare-airport/overview/"
+      },
+      {
+        id: 'boardwalk_tc',
+        nameZh: '河畔公寓式套房（Boardwalk Suites）',
+        nameEn: "Boardwalk Suites & Residences by Kasa",
+        category: 'hotel',
+        region: 'michigan',
+        hotelZone: 'tc',
+        priceTotalTWD: 15937,
+        priceLabel: "約 NT$2,656/晚（6 晚 NT$15,937）",
+        lat: 44.7634,
+        lng: -85.6161,
+        mapQuery: "Boardwalk Suites & Residences by Kasa, Traverse City, MI",
+        address: "234 E State St, Traverse City, MI 49684",
+        scheduleTag: "12/6–12/12 TC 市中心最省 6 晚連住",
+        hours: "數位無接觸自助入住",
+        closedAlert: "提醒：採自助入住，預訂前請確認停車安排及公務核銷收據明細格式",
+        note: "緊鄰 Boardman 河岸與 Front Street 主街步行圈，套房空間寬敞適合連住六晚不搬行李，十二月淡季價格極為划算。",
+        website: "https://kasa.com/properties/boardwalk-suites-and-residences-by-kasa-traverse-city"
+      },
+      {
+        id: 'parkplace_tc',
+        nameZh: '派克廣場酒店暨會議中心',
+        nameEn: "Park Place Hotel & Conference Center",
+        category: 'hotel',
+        region: 'michigan',
+        hotelZone: 'tc',
+        priceTotalTWD: 20026,
+        priceLabel: "約 NT$3,338/晚（6 晚 NT$20,026）",
+        lat: 44.7623,
+        lng: -85.6167,
+        mapQuery: "Park Place Hotel and Conference Center, 300 E State St, Traverse City, MI",
+        address: "300 E State St, Traverse City, MI 49684",
+        scheduleTag: "12/6–12/12 TC 市中心報帳最穩妥首選",
+        hours: "24 小時實體櫃檯・免費停車・館內餐廳與泳池",
+        closedAlert: "",
+        note: "特拉佛斯城市中心經典地標飯店，步行一個街區即達 Front Street；24 小時櫃檯開立公務發票收據最安心，雪夜亦可在館內用餐。",
+        website: "http://park-place-hotel.com/"
+      },
+      {
+        id: 'indigo_tc',
+        nameZh: '特拉佛斯城英迪格酒店',
+        nameEn: "Hotel Indigo Traverse City",
+        category: 'hotel',
+        region: 'michigan',
+        hotelZone: 'tc',
+        priceTotalTWD: 27399,
+        priceLabel: "約 NT$4,566/晚（6 晚 NT$27,399）",
+        lat: 44.7644,
+        lng: -85.6256,
+        mapQuery: "Hotel Indigo Traverse City, 263 W Grandview Pkwy, Traverse City, MI",
+        address: "263 W Grandview Pkwy, Traverse City, MI 49684",
+        scheduleTag: "12/6–12/12 西灣湖畔文創倉庫區 IHG 精品",
+        hours: "24 小時櫃檯・湖景餐廳・屋頂酒吧・健身房",
+        closedAlert: "",
+        note: "坐落西灣湖濱文創倉庫區，硬體新穎現代，下樓即可散步湖畔與精釀酒館，適合重視公務之餘休憩質感的旅客。",
+        website: "https://www.ihg.com/hotelindigo/hotels/us/en/traverse-city/tvcin/hoteldetail"
+      },
+
+      // --- 市區美食 (5) ---
+      {
+        id: 'north_peak',
+        nameZh: '北峰百年糖果廠精釀餐廳',
+        nameEn: "North Peak Brewing Company",
+        category: 'dining',
+        region: 'michigan',
+        lat: 44.7640,
+        lng: -85.6275,
+        mapQuery: "North Peak Brewing Company, 400 W Front St, Traverse City, MI",
+        address: "400 W Front St, Traverse City, MI 49684",
+        scheduleTag: "建議安排：12/6（日）首晚精釀球賽夜",
+        hours: "週日 12:00–20:00；週一至六 11:00–22:00",
+        closedAlert: "週日營業至 20:00，建議 18:30 前入座",
+        note: "1899 年百年糖果廠紅磚老建築改建，主打大湖白魚、排餐漢堡與自釀精釀啤酒，更是週日感受底特律雄獅（NFL）球賽氛圍的在地人氣酒館。",
+        website: "https://pub.northpeak.net/"
+      },
+      {
+        id: 'filling_station',
+        nameZh: '老火車站精釀窯烤坊',
+        nameEn: "The Filling Station Microbrewery",
+        category: 'dining',
+        region: 'michigan',
+        lat: 44.7568,
+        lng: -85.6109,
+        mapQuery: "The Filling Station Microbrewery, 642 Railroad Pl, Traverse City, MI",
+        address: "642 Railroad Pl, Traverse City, MI 49686",
+        scheduleTag: "建議安排：12/7（一）IPC 首日晚間",
+        hours: "週一、週四至週日 11:00–22:00",
+        closedAlert: "每週二、週三公休（務必排在 12/7 週一晚間）",
+        note: "由 1920 年代舊火車站華麗轉型，提供手工柴燒窯烤披薩與鐵道主題自釀精釀啤酒，輕鬆自在充滿北密在地風味。",
+        website: ""
+      },
+      {
+        id: 'red_ginger',
+        nameZh: '紅薑泛亞洲創意料理',
+        nameEn: "Red Ginger",
+        category: 'dining',
+        region: 'michigan',
+        lat: 44.7636,
+        lng: -85.6194,
+        mapQuery: "Red Ginger, 237 E Front St, Traverse City, MI",
+        address: "237 E Front St, Traverse City, MI 49684",
+        scheduleTag: "建議安排：12/8（二）換口味之夜",
+        hours: "週二至四 16:30–21:00；週五六 16:00–22:00",
+        closedAlert: "每週日、週一公休（排 12/8 週二晚間最合適）",
+        note: "位於 Front Street 核心地段的高質感亞洲料理，供應壽司、熱炒與亞洲風味暖胃主餐，連吃西餐後轉換口味首選。",
+        website: "http://www.eatatginger.com/"
+      },
+      {
+        id: 'slabtown',
+        nameZh: '史拉布鎮傳奇手工漢堡',
+        nameEn: "Slabtown Burgers",
+        category: 'dining',
+        region: 'michigan',
+        lat: 44.7642,
+        lng: -85.6352,
+        mapQuery: "Slabtown Burgers, 826 W Front St, Traverse City, MI",
+        address: "826 W Front St, Traverse City, MI 49684",
+        scheduleTag: "建議安排：12/9（三）平價老派漢堡夜",
+        hours: "每日 11:00–20:00",
+        closedAlert: "每日 20:00 打烊，下班返市區請優先前往",
+        note: "距離市中心僅 3 分鐘車程的在地平價傳奇手工厚切牛肉漢堡店，份量紮實實惠，飯後可步行前往 State Theatre 或歌劇院感受主街夜色。",
+        website: "https://www.slabtownburgers.com/"
+      },
+      {
+        id: 'trattoria_stella',
+        nameZh: '星辰紅磚地下室義式餐廳',
+        nameEn: "Trattoria Stella",
+        category: 'dining',
+        region: 'michigan',
+        lat: 44.7556,
+        lng: -85.6430,
+        mapQuery: "Trattoria Stella, 830 Cottageview Dr, Traverse City, MI",
+        address: "830 Cottageview Dr, Traverse City, MI 49684",
+        scheduleTag: "建議安排：12/10（四）閉幕簡報慶功宴",
+        hours: "週一、週三至週日 17:00–21:00",
+        closedAlert: "每週二公休・北密極人氣餐廳，務必出發前線上預約",
+        note: "藏身 1884 年維多利亞紅磚古蹟地下拱廊的北密西根美食殿堂，以手工義大利麵與產地直送佳餚聞名，最適合慶祝閉幕簡報圓滿完成。",
+        website: "http://www.stellatc.com/"
+      },
+
+      // --- 北密藝文與血拼 (10) ---
+      {
+        id: 'state_theatre',
+        nameZh: '州立百年劇院（The State Theatre）',
+        nameEn: "The State Theatre (Est. 1916)",
+        category: 'culture_shop',
+        region: 'michigan',
+        lat: 44.7638,
+        lng: -85.6186,
+        mapQuery: "State Theatre, 235 E Front St, Traverse City, MI",
+        address: "235 E Front St, Traverse City, MI 49684",
+        scheduleTag: "藝文亮點：12/9 或 12/11 晚場／週六 25¢ 經典晨場",
+        hours: "依每日放映場次公告（週五六晚間場次較豐富）",
+        closedAlert: "出發前請至官網查詢 12 月冬季精選放映時刻",
+        note: "1916 年創立的非營利百年藝文戲院與特拉佛斯電影節（TCFF）核心，由在地志工共同守護，保留復古霓虹招牌與著名的週六 25 美分經典晨場傳統。",
+        website: "https://www.stateandbijou.org/"
+      },
+      {
+        id: 'city_opera',
+        nameZh: '城市百年歌劇院（City Opera House）',
+        nameEn: "City Opera House (Est. 1891)",
+        category: 'culture_shop',
+        region: 'michigan',
+        lat: 44.7635,
+        lng: -85.6213,
+        mapQuery: "City Opera House, 106 E Front St, Traverse City, MI",
+        address: "106 E Front St, Traverse City, MI 49684",
+        scheduleTag: "12 月限定：摩城聖誕音樂會與百老匯聲樂夜",
+        hours: "平日售票處與依演出節目表開放",
+        closedAlert: "12 月聖誕季演出（如 A Magical Motown Christmas）建議提前查票",
+        note: "1891 年落成的維多利亞劇院，譽為「Grand Old Lady」，是密西根僅存 48 座百年歌劇院之一，挑高彩繪天花板與歷史舞台氣韻非凡。",
+        website: "https://www.cityoperahouse.org/"
+      },
+      {
+        id: 'interlochen',
+        nameZh: '因特洛肯松林藝術中心',
+        nameEn: "Interlochen Center for the Arts",
+        category: 'culture_shop',
+        region: 'michigan',
+        lat: 44.6447,
+        lng: -85.7662,
+        mapQuery: "Interlochen Center for the Arts, Interlochen, MI",
+        address: "4000 J Maddy Pkwy, Interlochen, MI 49643",
+        scheduleTag: "距 TC 25 分鐘・美國流行與古典巨星搖籃",
+        hours: "校園音樂廳與藝廊依冬季音樂會時刻開放",
+        closedAlert: "距離市區約 25 分鐘車程，冬季前往請留意松林路段積雪",
+        note: "坐落北密兩座湖泊與原始松林間的傳奇藝術殿堂，孕育 Chappell Roan、Norah Jones、Josh Groban、Sufjan Stevens 及《絕命毒師》主創 Vince Gilligan 等當代巨星。",
+        website: "https://www.interlochen.org/"
+      },
+      {
+        id: 'cherry_republic',
+        nameZh: '櫻桃共和國旗艦店',
+        nameEn: "Cherry Republic Flagship",
+        category: 'culture_shop',
+        region: 'michigan',
+        lat: 44.7638,
+        lng: -85.6202,
+        mapQuery: "Cherry Republic, 154 E Front St, Traverse City, MI",
+        address: "154 E Front St, Traverse City, MI 49684",
+        scheduleTag: "建議安排：12/11（五）晚間採買伴手禮",
+        hours: "週日至四 09:00–20:00；週五、六延長至 21:00",
+        closedAlert: "",
+        note: "世界櫻桃之都最具代表性伴手禮旗艦店，巧克力櫻桃乾、果醬、烤肉醬皆可試吃，禮盒典雅大方，返臺致贈長官同仁最體面。",
+        website: "https://www.cherryrepublic.com/locations/traverse-city/"
+      },
+      {
+        id: 'kilwins',
+        nameZh: '基爾溫斯百年巧克力軟糖老店',
+        nameEn: "Kilwins Traverse City",
+        category: 'culture_shop',
+        region: 'michigan',
+        lat: 44.7638,
+        lng: -85.6219,
+        mapQuery: "Kilwins, 129 E Front St, Traverse City, MI",
+        address: "129 E Front St, Traverse City, MI 49684",
+        scheduleTag: "建議安排：12/11（五）聖誕主街散步",
+        hours: "週日至四 10:00–20:00；週五、六至 21:00",
+        closedAlert: "",
+        note: "發源於密西根州的百年手工軟糖（Fudge）與巧克力名店，冬夜裡漫步聖誕燈飾下的 Front Street 買杯熱可可格外療癒。",
+        website: "https://www.kilwins.com/pages/stores-near-me-traverse-city-mi-49684-0004"
+      },
+      {
+        id: 'horizon_books',
+        nameZh: '地平線獨立書店',
+        nameEn: "Horizon Books",
+        category: 'culture_shop',
+        region: 'michigan',
+        lat: 44.7638,
+        lng: -85.6184,
+        mapQuery: "Horizon Books, 243 E Front St, Traverse City, MI",
+        address: "243 E Front St, Traverse City, MI 49684",
+        scheduleTag: "建議安排：12/8（二）晚間閱讀喝咖啡",
+        hours: "每日 07:00–22:00",
+        closedAlert: "",
+        note: "中西部經典獨立書店暨咖啡閱讀區，營業至深夜 22:00，陳列豐富北密文史與海明威作品，完美展現美國主街公民沙龍氣質。",
+        website: "http://horizonbooks.com/"
+      },
+      {
+        id: 'village_commons',
+        nameZh: '大特拉佛斯紅磚歷史文創園區',
+        nameEn: "The Village at Grand Traverse Commons",
+        category: 'culture_shop',
+        region: 'michigan',
+        lat: 44.7556,
+        lng: -85.6431,
+        mapQuery: "The Village at Grand Traverse Commons, Traverse City, MI",
+        address: "830 Cottageview Dr, Traverse City, MI 49684",
+        scheduleTag: "建議安排：12/12（六）10:00–11:30 室內漫遊",
+        hours: "週一至六 10:00–18:00；週日 10:00–16:00",
+        closedAlert: "",
+        note: "1884 年維多利亞紅磚古蹟公民活化典範，核心室內長廊 The Mercado 不畏冬日風雪，匯集精品咖啡、手工麵包坊、起司鋪與在地選物店。",
+        website: "http://www.thevillagetc.com/"
+      },
+      {
+        id: 'clinch_park',
+        nameZh: '克林奇西灣湖畔公園',
+        nameEn: "Clinch Park",
+        category: 'culture_shop',
+        region: 'michigan',
+        lat: 44.7660,
+        lng: -85.6212,
+        mapQuery: "Clinch Park, 111 E Grandview Pkwy, Traverse City, MI",
+        address: "111 E Grandview Pkwy, Traverse City, MI 49684",
+        scheduleTag: "建議安排：12/12（六）退房前湖畔晨走",
+        hours: "每日 08:00–23:00",
+        closedAlert: "",
+        note: "市中心北側穿過地下人行道即達西特拉佛斯灣冬季雪白湖畔步道，短暫停留 15 分鐘即可飽覽大湖澄澈冬景。",
+        website: "https://www.traversecitymi.gov/community/recreation-directory/clinch-park-beach/clinch-park.html"
+      },
+      {
+        id: 'gt_mall_meijer',
+        nameZh: '大特拉佛斯商場暨 Meijer 量販區',
+        nameEn: "Grand Traverse Mall & Meijer",
+        category: 'culture_shop',
+        region: 'michigan',
+        lat: 44.7259,
+        lng: -85.6512,
+        mapQuery: "Grand Traverse Mall, 3200 S Airport Rd W, Traverse City, MI",
+        address: "3200 S Airport Rd W / 3955 US-31, Traverse City, MI",
+        scheduleTag: "12/7 晚間 Meijer 補貨 · 12/12 中午還車前順路購",
+        hours: "商場 11:00–20:00（週五六）；Meijer 每日 06:00–24:00",
+        closedAlert: "",
+        note: "緊鄰 TVC 機場（車程 5–10 分鐘）之全室內百貨商場與密西根連鎖大型量販店，採買美國維他命、零食與保暖衣物最划算，12/12 中午逛完即可加油還車。",
+        website: "https://www.grandtraversemall.com/"
+      },
+      {
+        id: 'fashion_outlets',
+        nameZh: '芝加哥時尚精品暢貨中心',
+        nameEn: "Fashion Outlets of Chicago",
+        category: 'culture_shop',
+        region: 'chicago',
+        lat: 41.9765,
+        lng: -87.8689,
+        mapQuery: "Fashion Outlets of Chicago, 5220 Fashion Outlets Way, Rosemont, IL",
+        address: "5220 Fashion Outlets Way, Rosemont, IL 60018",
+        scheduleTag: "壓軸血拼：12/12（六）18:15–20:00 黃金兩小時",
+        hours: "週一至六 10:00–20:00；週日 10:00–19:00",
+        closedAlert: "週六 20:00 打烊，最晚 20:05 領取行李叫車回 ORD 第五航站",
+        note: "距 ORD 僅 5–10 分鐘車程的雙層全室內精品 Outlet。一樓禮賓台可付費寄放行李，完美運用 17:24 落地至 20:30 長榮開櫃前的黃金兩小時衝刺血拼兼晚餐。",
+        website: "https://www.fashionoutletsofchicago.com/"
+      }
+    ];
+
+    // =========================================================================
+    // 2. DAILY MISSION & LEISURE JOURNAL (GROUPED BY 4 FILTER STAGES)
+    // =========================================================================
+    const JOURNAL_DAYS = [
+      {
+        id: 'd1',
+        stage: 'stage1',
+        dayRoman: 'DAY I',
+        dateTW: '臺灣 12/05（六）',
+        dateUS: '美中 12/05（六）晚間',
+        title: '跨洋啟運・芝加哥機場靜謐過夜',
+        flightBadge: 'EVA AIR BR56 · TPE T2 20:00 ➔ ORD T5 19:35',
+        mission: [
+          '臺灣時間 12/5 20:00 搭乘長榮航空 BR56（波音 777-300ER）直飛芝加哥，飛行 13 小時 35 分，向東跨越國際換日線。',
+          '美中時間 12/5 19:35（臺灣 12/6 09:35）抵達歐海爾機場（ORD）第五航站，辦理入境通關、提領行李並夜宿機場周邊（中轉 13 小時 29 分）。'
+        ],
+        leisure: [
+          '寒夜絕不進芝加哥市區奔波；直接下榻航廈地下連通（Hilton）或免費接駁飯店（Hilton Garden Inn／Four Points），優先養足精神調時差。'
+        ],
+        placeIds: ['ord', 'hilton_ord', 'hgi_ord', 'fourpoints_ord']
+      },
+      {
+        id: 'd2',
+        stage: 'stage1',
+        dayRoman: 'DAY II',
+        dateTW: '臺灣 12/06（日）– 12/07（一）',
+        dateUS: '美中/美東 12/06（日）',
+        title: '飛抵櫻桃之都・格雷林營進駐與百年糖果廠首夜',
+        flightBadge: 'AMERICAN AA3943 · ORD T3 09:04 ➔ TVC 11:31',
+        mission: [
+          '美中 12/6 09:04 自 ORD 第三航站轉搭美航 AA3943（E75，飛行 1 小時 27 分），美東 11:31 抵達特拉佛斯城機場（TVC）。',
+          '於一樓行李區旁櫃檯取四驅 SUV（檢查雪刷、除冰刮刀、防凍雨刷水與胎紋），經 US-31 N / M-72 E 驅車至 Camp Grayling 辦理換證進駐暨行前協調會。'
+        ],
+        leisure: [
+          '傍晚返回特拉佛斯城市中心辦理 6 晚連住 Check-in，一次拆箱免搬行李。',
+          '18:30 前步入 1899 百年糖果廠改建的 North Peak Brewing Company（週日開至 20:00），品嚐大湖白魚配精釀、感受週日 NFL 底特律雄獅球賽氛圍，飯後漫步聖誕燈飾主街。'
+        ],
+        placeIds: ['tvc', 'camp_grayling', 'parkplace_tc', 'boardwalk_tc', 'indigo_tc', 'north_peak']
+      },
+      {
+        id: 'd3',
+        stage: 'stage2',
+        dayRoman: 'DAY III',
+        dateTW: '臺灣 12/07（一）– 12/08（二）',
+        dateUS: '美東 12/07（一）',
+        title: '北方打擊初始規劃會議（IPC）首日・老火車站披薩與補貨',
+        flightBadge: 'M-72 E 冬季通勤 · BLDG 3 / BLDG 353',
+        mission: [
+          '晨間視雪況預留 30–40 分鐘彈性出發，赴 Camp Grayling BLDG 3 暨 BLDG 353 各分組會場展開北方打擊初始規劃會議（IPC）首日研討。'
+        ],
+        leisure: [
+          '把握週一正常營業（避開週二、週三公休），晚間赴 1920s 老火車站改建的 The Filling Station Microbrewery 享用柴燒窯烤披薩與自釀精釀。',
+          '餐後順路前往營業至午夜的 Meijer 量販超市，一次備妥一週飲用水、水果與保暖小物。'
+        ],
+        placeIds: ['camp_grayling', 'camp_grayling_north', 'filling_station', 'gt_mall_meijer']
+      },
+      {
+        id: 'd4',
+        stage: 'stage2',
+        dayRoman: 'DAY IV',
+        dateTW: '臺灣 12/08（二）– 12/09（三）',
+        dateUS: '美東 12/08（二）',
+        title: 'IPC 次日分組・泛亞美饌與深夜獨立書店沙龍',
+        flightBadge: 'BLDG 353B / 601 / 641 分組議程',
+        mission: [
+          '往返 Camp Grayling BLDG 353B / 601 / 641 各分組會場，進行北方打擊初始規劃會議（IPC）次日深度研討與跨部會對接。'
+        ],
+        leisure: [
+          '週二晚間造訪 Front Street 上高評價的 Red Ginger（避開週日、週一公休），以精緻亞洲創意料理與壽司轉換口味。',
+          '飯後步行數步走進營業至深夜 22:00 的 Horizon Books 獨立書店喝杯熱咖啡、翻閱海明威北密作品，沉澱一整天開會的緊繃節奏。'
+        ],
+        placeIds: ['camp_grayling', 'red_ginger', 'horizon_books']
+      },
+      {
+        id: 'd5',
+        stage: 'stage2',
+        dayRoman: 'DAY V',
+        dateTW: '臺灣 12/09（三）– 12/10（四）',
+        dateUS: '美東 12/09（三）',
+        title: 'IPC 第三日議程・老派手工漢堡與百年影劇散策',
+        flightBadge: 'BLDG 3 核心研討與檢核整飭',
+        mission: [
+          '於 Camp Grayling BLDG 3 持續推進北方打擊初始規劃會議（IPC）第三日核心議程與檢核表事前整備。'
+        ],
+        leisure: [
+          '於 20:00 打烊前赴平價傳奇名店 Slabtown Burgers 享用厚切多汁手工牛肉漢堡兼省餐費。',
+          '餐後漫步 Front Street 欣賞 1916 年 State Theatre 復古霓虹招牌與 1891 年 City Opera House 維多利亞外觀，若遇合適場次可進場體驗小鎮經典銀幕或聖誕聲樂夜。'
+        ],
+        placeIds: ['camp_grayling', 'slabtown', 'state_theatre', 'city_opera']
+      },
+      {
+        id: 'd6',
+        stage: 'stage3',
+        dayRoman: 'DAY VI',
+        dateTW: '臺灣 12/10（四）– 12/11（五）',
+        dateUS: '美東 12/10（四）',
+        title: '檢核表繳交暨閉幕簡報・紅磚地下拱廊慶功晚宴',
+        flightBadge: 'BLDG 3 檢核表繳交 · 閉幕簡報與座談',
+        mission: [
+          '於 Camp Grayling BLDG 3 完成北方打擊初始規劃會議（IPC）檢核表繳交、閉幕簡報，並展開跨部會總結座談（Wrap-up）。'
+        ],
+        leisure: [
+          '為慶祝會議圓滿達成里程碑，晚間赴事先預約之 Trattoria Stella（週二公休），在 1884 年紅磚歷史古蹟地下拱廊內以手工義大利麵與佳釀犒賞自己。'
+        ],
+        placeIds: ['camp_grayling', 'trattoria_stella', 'village_commons']
+      },
+      {
+        id: 'd7',
+        stage: 'stage3',
+        dayRoman: 'DAY VII',
+        dateTW: '臺灣 12/11（五）– 12/12（六）',
+        dateUS: '美東 12/11（五）',
+        title: '總結結案盤點・櫻桃伴手禮與北密藝文週五夜',
+        flightBadge: '議程結案 · 資料整飭與裝備盤點',
+        mission: [
+          '於 Camp Grayling 完成總結座談結案、公務資料整飭與裝備盤點，順利結束全數營區通勤行程。'
+        ],
+        leisure: [
+          '把握週五延長營業至 21:00，於 Front Street 走訪 Cherry Republic 旗艦店買齊櫻桃伴手禮、順逛 Kilwins 百年手工軟糖老店。',
+          '晚間可依興趣選看 State Theatre 週末晚場電影，或查閱 City Opera House 十二月摩城聖誕演出，完美感受北密週五夜。'
+        ],
+        placeIds: ['camp_grayling', 'cherry_republic', 'kilwins', 'state_theatre', 'city_opera']
+      },
+      {
+        id: 'd8',
+        stage: 'stage4',
+        dayRoman: 'DAY VIII',
+        dateTW: '臺灣 12/12（六）– 12/13（日）',
+        dateUS: '美東/美中 12/12（六）',
+        title: '室內紅磚文創、滿油還車與芝加哥 Outlet 黃金兩小時',
+        flightBadge: 'AA3830 TVC 16:39 ➔ ORD 17:24 · BR55 23:30 返臺',
+        mission: [
+          '10:00 退房將行李妥置車上；13:45 前於 US-31 / Garfield Rd 加油站加滿油並索取收據；14:15 抵 TVC 還車領 Final Receipt 並辦理登機報到。',
+          '美東 16:39 搭美航 AA3830 返抵芝加哥（美中 17:24 落地，轉機停留 6 小時 06 分）；20:30 抵 ORD 第五航站長榮開櫃報到，23:30 搭 BR55 直飛返臺。'
+        ],
+        leisure: [
+          '清晨先至 Clinch Park 拍西灣雪景（若遇週六 10:00 亦可一探 State Theatre 25 美分經典晨場）→ 10:00–11:30 逛全室內 The Village at Grand Traverse Commons 喝咖啡 → 11:45–13:30 Grand Traverse Mall 午餐補貨。',
+          '【芝加哥壓軸黃金時間軸】17:55 領行李叫車 → 18:10 抵 Fashion Outlets of Chicago 一樓禮賓台寄行李 → 18:15–20:00 火力全開血拼兼用餐 → 20:05 領行李返第五航站！'
+        ],
+        placeIds: ['clinch_park', 'village_commons', 'gt_mall_meijer', 'tvc', 'ord', 'fashion_outlets']
+      },
+      {
+        id: 'd9',
+        stage: 'stage4',
+        dayRoman: 'DAY IX–X',
+        dateTW: '臺灣 12/13（日）– 12/14（一）',
+        dateUS: '美中 12/13（日）跨日線飛航中',
+        title: '向西跨越國際換日線・圓滿返抵桃園國門',
+        flightBadge: 'EVA AIR BR55 · 飛行 15h 55m ➔ TPE 05:25',
+        mission: [
+          '搭乘長榮航空 BR55（波音 777-300ER）向西跨越國際換日線飛航返國。',
+          '臺灣時間 12 月 14 日（週一）05:25 清晨返抵桃園國際機場第二航站，圓滿完成北方打擊初始規劃會議（IPC）公務出差並辦理後續核銷。'
+        ],
+        leisure: [
+          '於長程航程中整理匯率憑據、滿油收據與北密雪國筆記，帶著滿滿回憶與櫻桃伴手禮平安回家。'
+        ],
+        placeIds: ['ord']
+      }
+    ];
+
+    // =========================================================================
+    // 3. SIX NORTHERN MICHIGAN EDITORIAL ESSAYS (CIVIC I–III & POP CULTURE IV–VI)
+    // =========================================================================
+    const CULTURE_ESSAYS = [
+      {
+        roman: 'I.',
+        part: 'civic',
+        partBadge: '上篇 · 自由精神與警消民防',
+        enTag: 'First Responders & Civic Duty',
+        title: '臺美警消協力與基層民防韌性',
+        body: '美國地方民主最深厚的根基之一，在於基層警政與職業／義勇消防體系共同撐起的公民互助傳統。走進 Camp Grayling 參與北方打擊初始規劃會議（IPC），見證的遠不止跨國演訓規劃，而是自由民主社會在面對災害與危機時，透過公開協調、專業互信與人道救援精神築起的防線。當臺灣警消與美方夥伴在北密雪地並肩交流，體現的正是守護人民生命安全無分國界的民主韌性。',
+        locId: 'camp_grayling',
+        locLabel: 'CAMP GRAYLING 主營區'
+      },
+      {
+        roman: 'II.',
+        part: 'civic',
+        partBadge: '上篇 · 自由精神與警消民防',
+        enTag: 'Main Street Democracy',
+        title: '主街民主與深夜燈火：Front Street 與 Horizon Books',
+        body: '在美國文化裡，「Main Street（主街）」象徵著社區自治、獨立商鋪與開放對話的公民廣場。特拉佛斯城的 Front Street 沒有冰冷的巨型摩天樓，取而代之的是步行友善的紅磚街屋與溫厚人情；而營業至深夜十點的 Horizon Books 獨立書店，更像是小鎮居民的共讀客廳——一杯熱飲、滿架密西根史地與自由思潮選書，讓遠道而來的公務旅人在雪夜裡讀懂美國基層社會的知性溫度。',
+        locId: 'horizon_books',
+        locLabel: 'HORIZON BOOKS 獨立書店'
+      },
+      {
+        roman: 'III.',
+        part: 'civic',
+        partBadge: '上篇 · 自由精神與警消民防',
+        enTag: 'Civic Preservation',
+        title: '歷史建築的公民再生：1884 維多利亞紅磚古蹟',
+        body: '面對始建於 1884 年、曾面臨拆除命運的北方密西根州立醫院維多利亞紅磚建築群，特拉佛斯城居民選擇以公民力量推動保存與活化，最終淬鍊出全美矚目的 The Village at Grand Traverse Commons。如今溫暖的室內紅磚長廊 The Mercado 聚集了烘焙坊、在地酒莊與職人店鋪，地下拱廊則是頂級義式餐廳 Trattoria Stella，成為「尊重歷史記憶、共創公共美學」的最佳註腳。',
+        locId: 'village_commons',
+        locLabel: 'THE VILLAGE 紅磚文創園區'
+      },
+      {
+        roman: 'IV.',
+        part: 'pop',
+        partBadge: '下篇 · 北密流行文化與娛樂',
+        enTag: 'Historic Cinema & Opera',
+        title: '百年銀幕與維多利亞歌劇院：特拉佛斯的影劇靈魂',
+        body: '誰說北國小鎮夜晚冷清？Front Street 同時坐擁兩座閃耀全美的表演地標：創立於 1916 年的 The State Theatre 是由在地志工共同維運的非營利百年戲院，也是特拉佛斯電影節核心，至今堅持保留「週六 25 美分經典晨場」的溫暖傳統；數步之遙的 1891 年 City Opera House（被暱稱為「Grand Old Lady」）則是密西根僅存 48 座百年維多利亞歌劇院之一，每年十二月輪番上演百老匯聲樂與《A Magical Motown Christmas》，華麗迷人。',
+        locId: 'city_opera',
+        locLabel: 'CITY OPERA HOUSE / STATE THEATRE'
+      },
+      {
+        roman: 'V.',
+        part: 'pop',
+        partBadge: '下篇 · 北密流行文化與娛樂',
+        enTag: 'Interlochen & Sound of Michigan',
+        title: '松林裡的美國流行巨星搖籃：Interlochen 與密西根之聲',
+        body: '距離特拉佛斯城市區僅 25 分鐘松林車程的 Interlochen Center for the Arts，是令全球樂迷驚嘆的流行與影劇巨星搖籃！從葛萊美新天后 Chappell Roan、爵士歌后 Norah Jones、美聲天王 Josh Groban、以《Michigan》專輯聞名的獨立才子 Sufjan Stevens，到《絕命毒師》主創 Vince Gilligan、《辦公室瘋雲》Ed Helms、Ashley Park 與奧斯卡得主 Da’Vine Joy Randolph 皆曾在此受訓。搭配密西根原鄉底特律 Motown 靈魂樂與 Bob Seger 公路搖滾，成就最迷人的雪原行車歌單。',
+        locId: 'interlochen',
+        locLabel: 'INTERLOCHEN 藝術中心'
+      },
+      {
+        roman: 'VI.',
+        part: 'pop',
+        partBadge: '下篇 · 北密流行文化與娛樂',
+        enTag: 'Up North Lifestyle & Winter Nights',
+        title: '海明威的「Up North」、大湖精釀球賽與北密冬日娛樂',
+        body: '對密西根人而言，「Up North（去北邊）」是一種寫進基因的生活哲學——青年時期的 Ernest Hemingway 正是在鄰近的 Walloon Lake 與 Horton Bay 寫下著名的《Nick Adams Stories》。到了當代十二月，這股北密魅力化身為最鮮活的冬日娛樂：推開百年糖果廠 North Peak 或老車站 Filling Station 的木門，配著在地精釀為 NFL 底特律雄獅與 NHL 底特律紅翼吶喊；到市區 The Alluvion 聽現場爵士獨立樂團，或探訪珍藏 1870–1930 年代古董自動演奏機的 The Music House Museum，讓冰雪小鎮充滿歡愉脈動。',
+        locId: 'north_peak',
+        locLabel: 'NORTH PEAK 精釀與夜生活'
+      }
+    ];
+
+    // =========================================================================
+    // 4. 12-ITEM OFFICIAL REIMBURSEMENT & WINTER CHECKLIST
+    // =========================================================================
+    const CHECKLIST_COLUMNS = [
+      {
+        key: 'reimburse',
+        roman: 'I',
+        title: '證件與公務核銷',
+        subtitle: 'Documents & Official FX',
+        items: [
+          { id: 'ck1', text: '護照正本與有效期內 ESTA 授權許可', note: '芝加哥 ORD 入境通關與國內線登機必備' },
+          { id: 'ck2', text: '中華民國駕照正本＋國際駕照 IDP（留 NT$250 規費收據）', note: '取車須兩者併同出示，規費收據留供手續費核銷' },
+          { id: 'ck3', text: '駕駛人本人名下實體信用卡', note: 'TVC 機場租車預刷押金使用，不接受簽帳金融卡' },
+          { id: 'ck4', text: '留存結匯水單／刷卡帳單，或 2026/12/4 臺銀現金賣出截圖', note: '依主計總處最新報支要點，無單據一律採 12/4 現金賣出匯價' }
+        ]
+      },
+      {
+        key: 'winter',
+        roman: 'II',
+        title: '冬季雪地自駕安全',
+        subtitle: 'Up North Winter Safety',
+        items: [
+          { id: 'ck5', text: '預約 AWD / 4WD 全時四驅休旅車（SUV）', note: '因應十二月初密西根北部大湖效應降雪路面' },
+          { id: 'ck6', text: '取車現場檢查雪刷與除冰刮刀（Snow Brush / Scraper）', note: '確認車內附妥除雪工具再駛離 TVC 停車場' },
+          { id: 'ck7', text: '檢查防凍雨刷水、暖氣除霧與輪胎胎紋', note: '同步加購完整車體碰撞險（CDW/LDW）及第三人責任險' },
+          { id: 'ck8', text: '下載 Mi Drive 路況並備妥雪地防滑保暖靴', note: '即時掌握 M-72 除雪進度，17:00 天黑後防範黑冰與鹿群' }
+        ]
+      },
+      {
+        key: 'mission_shop',
+        roman: 'III',
+        title: '商務與回程血拼',
+        subtitle: 'Mission & Chicago Finale',
+        items: [
+          { id: 'ck9', text: '備妥 Camp Grayling 美方邀請函／基地通行許可', note: '營區主門（Visitor Control Center）辦理人車登記換證' },
+          { id: 'ck10', text: '出發前線上預約 Trattoria Stella（12/10 閉幕慶功）', note: '紅磚古蹟地下室名店極為熱門，週二公休須提早卡位' },
+          { id: 'ck11', text: '12/12 機場周邊滿油取還並索取加油與 Final Receipt', note: '於 US-31 / Garfield Rd 加滿油留存收據供業務費核實報支' },
+          { id: 'ck12', text: '事先查詢 Fashion Outlets 目標品牌樓層與 1F 行李寄放', note: '12/12 18:10 抵商場先寄放行李，20:05 準時搭車回 ORD T5' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 5. MAPLIBRE GL ZERO-KEY RASTER STYLES & GOOGLE CORRIDOR VIEWS
+    // =========================================================================
+    const MAPLIBRE_STYLES = {
+      esri: {
+        version: 8,
+        sources: {
+          'esri-base': {
+            type: 'raster',
+            tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'],
+            tileSize: 256,
+            attribution: '&copy; Esri, DeLorme, NAVTEQ'
+          },
+          'esri-ref': {
+            type: 'raster',
+            tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],
+            tileSize: 256
+          }
+        },
+        layers: [
+          { id: 'esri-base-layer', type: 'raster', source: 'esri-base', minzoom: 0, maxzoom: 16 },
+          { id: 'esri-ref-layer', type: 'raster', source: 'esri-ref', minzoom: 0, maxzoom: 16 }
+        ]
+      },
+      osm: {
+        version: 8,
+        sources: {
+          'osm-tiles': {
+            type: 'raster',
+            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '&copy; OpenStreetMap contributors'
+          }
+        },
+        layers: [
+          { id: 'osm-layer', type: 'raster', source: 'osm-tiles', minzoom: 0, maxzoom: 19 }
+        ]
+      },
+      usgs: {
+        version: 8,
+        sources: {
+          'usgs-topo': {
+            type: 'raster',
+            tiles: ['https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}'],
+            tileSize: 256,
+            attribution: 'Tiles courtesy of the U.S. Geological Survey'
+          }
+        },
+        layers: [
+          { id: 'usgs-layer', type: 'raster', source: 'usgs-topo', minzoom: 0, maxzoom: 16 }
+        ]
+      }
+    };
+
+    const GOOGLE_PANO_VIEWS = {
+      m72: {
+        embed: "https://maps.google.com/maps?saddr=Cherry+Capital+Airport,+Traverse+City,+MI&daddr=Camp+Grayling+Joint+Maneuver+Training+Center,+MI&hl=zh-TW&output=embed",
+        external: "https://www.google.com/maps/dir/?api=1&origin=Cherry+Capital+Airport,+Traverse+City,+MI&destination=Camp+Grayling+Joint+Maneuver+Training+Center,+MI&travelmode=driving"
+      },
+      tc_walk: {
+        embed: "https://maps.google.com/maps?q=E+Front+St,+Traverse+City,+MI+49684&hl=zh-TW&z=15&output=embed",
+        external: "https://www.google.com/maps/search/?api=1&query=Front+Street+Downtown+Traverse+City+MI"
+      },
+      chi_outlet: {
+        embed: "https://maps.google.com/maps?saddr=O%27Hare+International+Airport,+Chicago,+IL&daddr=Fashion+Outlets+of+Chicago,+Rosemont,+IL&hl=zh-TW&output=embed",
+        external: "https://www.google.com/maps/dir/?api=1&origin=O%27Hare+International+Airport,+Chicago,+IL&destination=Fashion+Outlets+of+Chicago,+Rosemont,+IL&travelmode=driving"
+      }
+    };
+
+    // =========================================================================
+    // 6. APPLICATION STATE
+    // =========================================================================
+    let activeMapFilter = 'all';
+    let activePrimaryMode = 'modeA';     // 'modeA' | 'modeB'
+    let activeModeBEngine = 'maplibre';  // 'maplibre' | 'gmapPano' | 'svgAtlas'
+    let activeMapLibreBasemap = 'esri';
+    let activePanoKey = 'm72';
+    let activeSvgView = 'michigan_corridor';
+    let selectedLocationId = 'camp_grayling';
+
+    let activeJournalStage = 'all';
+    let activeCultureChapter = 'all';
+
+    // MapLibre Runtime
+    let maplibreMap = null;
+    let maplibreMarkers = {};
+    let maplibreErrorCount = 0;
+
+    // Official FX & Budget Engine State (Synced!)
+    let activeFxRate = 34.00;
+    const ALLOWANCE_7N_USD = 2259;
+    const ALLOWANCE_TOTAL_USD = 2648.4;
+    let budgetChiId = 'fourpoints_ord';
+    let budgetTcId = 'parkplace_tc';
+
+    // Checklist Persistence
+    const CHECKLIST_STORAGE_KEY = 'ns27_ipc_upnorth_checklist_v3';
+    let checklistState = {};
+    let resetArmed = false;
+
+    // =========================================================================
+    // 7. HELPERS, TOAST & LIVE 3-ZONE CLOCKS
+    // =========================================================================
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatCoords(lat, lng) {
+      return `${Math.abs(lat).toFixed(4)}°${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lng).toFixed(4)}°${lng >= 0 ? 'E' : 'W'}`;
+    }
+
+    function getCatStyle(category) {
+      switch (category) {
+        case 'mission':      return { label: '公務航點', en: 'MISSION',      dot: '#162642', badge: 'text-navy border-navy/30 bg-navy/5' };
+        case 'hotel':        return { label: '精選住宿', en: 'LODGING',      dot: '#A6834B', badge: 'text-bronze border-bronze/40 bg-bronze/10' };
+        case 'dining':       return { label: '市區美食', en: 'DINING',       dot: '#9B2226', badge: 'text-crimson border-crimson/30 bg-crimson/5' };
+        case 'culture_shop': return { label: '北密藝文血拼', en: 'CULTURE & SHOP', dot: '#3B586E', badge: 'text-lakes border-lakes/35 bg-lakes/10' };
+        default:             return { label: '地標', en: 'SITE', dot: '#475569', badge: 'text-slateink border-hairline bg-parchment' };
+      }
+    }
+
+    let toastTimer = null;
+    function showEditorialToast(msg) {
+      const box = document.getElementById('editorial-toast');
+      document.getElementById('editorial-toast-text').textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('fade-in');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    function updateWorldClocks() {
+      const now = new Date();
+      try {
+        const fmt = (tz) => new Intl.DateTimeFormat('en-US', {
+          timeZone: tz,
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(now).replace(',', '');
+
+        document.getElementById('clock-tpe').textContent = fmt('Asia/Taipei');
+        document.getElementById('clock-ord').textContent = fmt('America/Chicago');
+        document.getElementById('clock-tvc').textContent = fmt('America/Detroit');
+      } catch (e) {
+        const pad = (n) => String(n).padStart(2, '0');
+        const fallback = (offset) => {
+          const d = new Date(now.getTime() + offset * 3600000);
+          return `${pad(d.getUTCMonth() + 1)}/${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
+        };
+        document.getElementById('clock-tpe').textContent = fallback(8);
+        document.getElementById('clock-ord').textContent = fallback(-6);
+        document.getElementById('clock-tvc').textContent = fallback(-5);
+      }
+    }
+
+    // =========================================================================
+    // 8. DIRECTORY, DOSSIER & MODE A GOOGLE MAPS
+    // =========================================================================
+    function setMapFilter(filter) {
+      activeMapFilter = filter;
+      document.querySelectorAll('.map-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === filter;
+        btn.className = active
+          ? 'map-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-navy bg-navy text-white transition'
+          : 'map-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-hairline bg-white text-navy hover:border-navy transition';
+      });
+      renderDirectoryList();
+    }
+
+    function renderDirectoryList() {
+      const container = document.getElementById('atlas-directory');
+      const q = (document.getElementById('atlas-search')?.value || '').trim().toLowerCase();
+
+      const filtered = LOCATIONS.filter(loc => {
+        const matchCat = activeMapFilter === 'all' || loc.category === activeMapFilter;
+        const matchQ = !q ||
+          loc.nameZh.toLowerCase().includes(q) ||
+          loc.nameEn.toLowerCase().includes(q) ||
+          loc.note.toLowerCase().includes(q) ||
+          loc.scheduleTag.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('atlas-count').textContent = filtered.length;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-8 text-center text-xs text-slateink">找不到符合「${escapeHtml(q)}」之地標，請清除關鍵字或切換分類。</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(loc => {
+        const cat = getCatStyle(loc.category);
+        const isSel = loc.id === selectedLocationId;
+        const regionBadge = loc.region === 'chicago' ? 'CHI' : 'MI';
+
+        return `
+          <button type="button" onclick="selectLocation('${loc.id}', { scrollOnMobile: true })"
+                  class="w-full text-left px-4 py-3 transition flex flex-col gap-1 ${isSel
+                    ? 'bg-linen/90 border-l-4 border-l-crimson pl-3'
+                    : 'bg-white hover:bg-parchment border-l-4 border-l-transparent pl-3'}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:${cat.dot};"></span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-slateink">${cat.label} · ${regionBadge}</span>
+              </div>
+              ${isSel ? '<span class="font-mono text-[10px] text-crimson font-semibold">★ SELECTED</span>' : ''}
+            </div>
+            <div class="font-serif text-[14.5px] font-semibold text-navy leading-snug">${escapeHtml(loc.nameZh)}</div>
+            <div class="text-[11px] text-slateink truncate">${escapeHtml(loc.nameEn)}</div>
+            <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] mt-0.5">
+              <span class="text-lakes">${escapeHtml(loc.scheduleTag)}</span>
+              ${loc.priceLabel ? `<span class="font-mono text-[10px] text-bronze font-medium">${escapeHtml(loc.priceLabel)}</span>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDossier(loc) {
+      const cat = getCatStyle(loc.category);
+      const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(loc.mapQuery)}`;
+      const viewUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.mapQuery)}`;
+
+      document.getElementById('location-dossier').innerHTML = `
+        <div class="space-y-3.5">
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-hairline">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider border rounded ${cat.badge}">
+                  ${cat.label} · ${cat.en}
+                </span>
+                <span class="text-xs text-lakes font-medium">${escapeHtml(loc.scheduleTag)}</span>
+                ${loc.priceLabel ? `<span class="font-mono text-xs text-bronze font-medium">${escapeHtml(loc.priceLabel)}</span>` : ''}
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-navy leading-snug">${escapeHtml(loc.nameZh)}</h3>
+              <p class="text-xs text-slateink mt-0.5">${escapeHtml(loc.nameEn)}</p>
+            </div>
+            <div class="font-mono text-[10px] text-slateink bg-parchment border border-hairline px-2.5 py-1 rounded">
+              ${formatCoords(loc.lat, loc.lng)}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-navy">
+            <div class="flex items-start gap-2">
+              <svg class="w-3.5 h-3.5 text-bronze mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>${escapeHtml(loc.address)}</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <svg class="w-3.5 h-3.5 text-bronze mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>${escapeHtml(loc.hours)}</span>
+            </div>
+          </div>
+
+          ${loc.closedAlert ? `
+            <div class="px-3 py-2 rounded-md border border-crimson/30 bg-crimson/5 text-xs text-crimson font-medium flex items-center gap-2">
+              <span class="font-serif">★</span>
+              <span>${escapeHtml(loc.closedAlert)}</span>
+            </div>
+          ` : ''}
+
+          <p class="text-xs sm:text-sm text-[#334155] leading-relaxed bg-parchment/85 border-l-2 border-bronze pl-3.5 py-2">
+            ${escapeHtml(loc.note)}
+          </p>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-hairline flex flex-wrap items-center gap-2.5">
+          <a href="${navUrl}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-navy hover:bg-navy/90 text-white text-xs font-medium transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span>Google Maps 導航</span>
+          </a>
+          <a href="${viewUrl}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-navy text-navy hover:bg-linen text-xs font-medium transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>在 Google 地圖查看</span>
+          </a>
+          ${loc.website ? `
+            <a href="${loc.website}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-hairline bg-white hover:border-bronze text-navy text-xs font-medium transition">
+              <svg class="w-3.5 h-3.5 text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>官方網站</span>
+            </a>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function updateModeAIframe(loc) {
+      const iframe = document.getElementById('gmap-a-iframe');
+      const loader = document.getElementById('gmap-a-loader');
+      const zoom = ['camp_grayling', 'camp_grayling_north', 'interlochen'].includes(loc.id) ? 12 : 15;
+      const url = `https://maps.google.com/maps?q=${encodeURIComponent(loc.mapQuery)}&hl=zh-TW&z=${zoom}&output=embed`;
+
+      loader.classList.remove('hidden');
+      iframe.onload = () => loader.classList.add('hidden');
+      iframe.src = url;
+      setTimeout(() => loader.classList.add('hidden'), 1350);
+    }
+
+    function selectLocation(locId, opts = {}) {
+      const loc = LOCATIONS.find(l => l.id === locId);
+      if (!loc) return;
+      selectedLocationId = locId;
+
+      renderDossier(loc);
+      renderDirectoryList();
+      updateModeAIframe(loc);
+
+      // Sync MapLibre GL
+      if (maplibreMap && maplibreMarkers[locId]) {
+        const z = ['camp_grayling', 'camp_grayling_north', 'interlochen'].includes(loc.id) ? 11.5 : 14.2;
+        maplibreMap.flyTo({ center: [loc.lng, loc.lat], zoom: z, speed: 1.4 });
+        if (activePrimaryMode === 'modeB' && activeModeBEngine === 'maplibre') {
+          Object.values(maplibreMarkers).forEach(m => {
+            if (m.getPopup() && m.getPopup().isOpen()) m.togglePopup();
+          });
+          setTimeout(() => {
+            if (maplibreMarkers[locId] && !maplibreMarkers[locId].getPopup().isOpen()) {
+              maplibreMarkers[locId].togglePopup();
+            }
+          }, 360);
+        }
+      }
+
+      // Sync SVG Atlas
+      if (activePrimaryMode === 'modeB' && activeModeBEngine === 'svgAtlas') {
+        const targetView = inferSvgViewForLocation(loc);
+        if (targetView !== activeSvgView) {
+          setSvgView(targetView);
+        } else {
+          renderSvgAtlas();
+        }
+      }
+
+      if (opts.toast) {
+        showEditorialToast(`已定位：${loc.nameZh}`);
+      }
+      if (opts.scrollOnMobile && window.innerWidth < 1024) {
+        const anchor = document.getElementById('map-stage-anchor');
+        if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // =========================================================================
+    // 9. DUAL-MODE & 3-ENGINE MODE B ATLAS CONTROLLER
+    // =========================================================================
+    function switchPrimaryMode(mode) {
+      activePrimaryMode = mode;
+      const btnA = document.getElementById('btn-mode-a');
+      const btnB = document.getElementById('btn-mode-b');
+      const modeBToolbar = document.getElementById('modeb-toolbar');
+      const badge = document.getElementById('stage-status-badge');
+
+      if (mode === 'modeA') {
+        btnA.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-navy text-white transition';
+        btnB.className = 'px-3 py-1.5 text-xs font-medium rounded-md text-slateink hover:text-navy transition';
+        modeBToolbar.classList.add('hidden');
+        badge.textContent = 'GOOGLE MAPS LIVE VIEW';
+
+        document.getElementById('viewport-mode-a').classList.remove('hidden');
+        document.getElementById('viewport-maplibre').classList.add('hidden');
+        document.getElementById('viewport-gmap-pano').classList.add('hidden');
+        document.getElementById('viewport-svg').classList.add('hidden');
+      } else {
+        btnB.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-navy text-white transition';
+        btnA.className = 'px-3 py-1.5 text-xs font-medium rounded-md text-slateink hover:text-navy transition';
+        modeBToolbar.classList.remove('hidden');
+        document.getElementById('viewport-mode-a').classList.add('hidden');
+        switchModeBEngine(activeModeBEngine);
+      }
+    }
+
+    function switchModeBEngine(engine) {
+      activeModeBEngine = engine;
+      const badge = document.getElementById('stage-status-badge');
+
+      const tabMap = {
+        maplibre: document.getElementById('btn-eng-maplibre'),
+        gmapPano: document.getElementById('btn-eng-gmap-pano'),
+        svgAtlas: document.getElementById('btn-eng-svg')
+      };
+      Object.keys(tabMap).forEach(k => {
+        tabMap[k].className = k === engine
+          ? 'px-3 py-1.5 text-xs font-medium rounded-lg border border-navy bg-navy text-white transition'
+          : 'px-3 py-1.5 text-xs font-medium rounded-lg border border-hairline bg-white text-navy hover:border-navy transition';
+      });
+
+      document.getElementById('ctrl-maplibre').classList.toggle('hidden', engine !== 'maplibre');
+      document.getElementById('ctrl-gmap-pano').classList.toggle('hidden', engine !== 'gmapPano');
+      document.getElementById('ctrl-svg').classList.toggle('hidden', engine !== 'svgAtlas');
+
+      document.getElementById('viewport-maplibre').classList.toggle('hidden', engine !== 'maplibre');
+      document.getElementById('viewport-gmap-pano').classList.toggle('hidden', engine !== 'gmapPano');
+      document.getElementById('viewport-svg').classList.toggle('hidden', engine !== 'svgAtlas');
+
+      if (engine === 'maplibre') {
+        badge.textContent = 'ENGINE 1 · MAPLIBRE GL';
+        initMapLibreLazy();
+      } else if (engine === 'gmapPano') {
+        badge.textContent = 'ENGINE 2 · GOOGLE CORRIDOR';
+        setGooglePanoView(activePanoKey);
+      } else {
+        badge.textContent = 'ENGINE 3 · NATIVE VECTOR SVG';
+        renderSvgAtlas();
+      }
+    }
+
+    // --- ENGINE 1: MapLibre GL ---
+    function isWebGLAvailable() {
+      try {
+        const c = document.createElement('canvas');
+        return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl')));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function showMapLibreFallback(msg, autoSwitch) {
+      document.getElementById('maplibre-error-msg').textContent = msg;
+      document.getElementById('maplibre-fallback-banner').classList.remove('hidden');
+      if (autoSwitch) {
+        showEditorialToast('已自動切換至 100% 離線典藏手繪 SVG 圖台');
+        setTimeout(() => {
+          if (activePrimaryMode === 'modeB' && activeModeBEngine === 'maplibre') {
+            switchModeBEngine('svgAtlas');
+          }
+        }, 1200);
+      }
+    }
+
+    function initMapLibreLazy() {
+      if (maplibreMap) {
+        requestAnimationFrame(() => { try { maplibreMap.resize(); } catch (e) {} });
+        setTimeout(() => { try { if (maplibreMap) maplibreMap.resize(); } catch (e) {} }, 180);
+        return;
+      }
+
+      if (typeof maplibregl === 'undefined') {
+        showMapLibreFallback('無法載入 MapLibre GL 函式庫，將自動切換至典藏手繪向量圖台。', true);
+        return;
+      }
+      if (!isWebGLAvailable()) {
+        showMapLibreFallback('目前裝置不支援 WebGL 加速，將自動切換至典藏手繪向量圖台。', true);
+        return;
+      }
+
+      try {
+        maplibreErrorCount = 0;
+        document.getElementById('maplibre-fallback-banner').classList.add('hidden');
+
+        maplibreMap = new maplibregl.Map({
+          container: 'maplibre-canvas',
+          style: MAPLIBRE_STYLES[activeMapLibreBasemap],
+          center: [-85.22, 44.71],
+          zoom: 8.5,
+          attributionControl: true
+        });
+
+        maplibreMap.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'top-right');
+
+        maplibreMap.on('load', () => {
+          maplibreMap.resize();
+          addMapLibreMarkers();
+        });
+
+        maplibreMap.on('error', () => {
+          maplibreErrorCount++;
+          if (maplibreErrorCount >= 6) {
+            showMapLibreFallback('底圖圖磚連線受限，建議點擊切換 OpenStreetMap 或改用 100% 離線典藏 SVG 圖台。', false);
+          }
+        });
+
+        setTimeout(() => { if (maplibreMap) maplibreMap.resize(); }, 220);
+      } catch (err) {
+        console.error('MapLibre init error:', err);
+        showMapLibreFallback('MapLibre GL 初始化異常，將為您切換至典藏手繪向量圖台。', true);
+      }
+    }
+
+    function addMapLibreMarkers() {
+      if (!maplibreMap) return;
+      Object.values(maplibreMarkers).forEach(m => m.remove());
+      maplibreMarkers = {};
+
+      LOCATIONS.forEach(loc => {
+        const cat = getCatStyle(loc.category);
+        const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(loc.mapQuery)}`;
+
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.setAttribute('aria-label', loc.nameZh);
+        el.style.width = '18px';
+        el.style.height = '18px';
+        el.style.borderRadius = '50%';
+        el.style.background = cat.dot;
+        el.style.border = '2.5px solid #FFFFFF';
+        el.style.boxShadow = '0 2px 7px rgba(22, 38, 66, 0.42)';
+        el.style.cursor = 'pointer';
+        el.style.transition = 'transform 0.15s ease';
+        el.onmouseenter = () => { el.style.transform = 'scale(1.24)'; };
+        el.onmouseleave = () => { el.style.transform = 'scale(1)'; };
+
+        const popupHtml = `
+          <div style="min-width:215px;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:${cat.dot}; letter-spacing:0.06em; margin-bottom:2px;">
+              ${cat.label} · ${cat.en}
+            </div>
+            <div style="font-family:'Noto Serif TC',serif; font-size:14px; font-weight:600; color:#162642; margin-bottom:2px;">
+              ${escapeHtml(loc.nameZh)}
+            </div>
+            <div style="font-size:11px; color:#475569; margin-bottom:9px;">
+              ${escapeHtml(loc.scheduleTag)}
+            </div>
+            <div style="display:flex; gap:6px;">
+              <a href="${navUrl}" target="_blank" rel="noopener noreferrer"
+                 style="flex:1; text-align:center; background:#162642; color:#FAF8F3; border-radius:5px; padding:5px 8px; font-size:11px; text-decoration:none;">
+                Google 導航
+              </a>
+              <button onclick="openModeAFromPopup('${loc.id}')"
+                      style="flex:1; background:#FAF8F3; color:#162642; border:1px solid #A6834B; border-radius:5px; padding:5px 8px; font-size:11px; cursor:pointer;">
+                即時定位
+              </button>
+            </div>
+          </div>
+        `;
+
+        const popup = new maplibregl.Popup({ offset: 14, maxWidth: '260px' }).setHTML(popupHtml);
+        const marker = new maplibregl.Marker({ element: el })
+          .setLngLat([loc.lng, loc.lat])
+          .setPopup(popup)
+          .addTo(maplibreMap);
+
+        el.addEventListener('click', () => {
+          selectedLocationId = loc.id;
+          renderDossier(loc);
+          renderDirectoryList();
+        });
+
+        maplibreMarkers[loc.id] = marker;
+      });
+    }
+
+    function openModeAFromPopup(locId) {
+      selectLocation(locId, { toast: true });
+      switchPrimaryMode('modeA');
+    }
+
+    function setMapLibreBasemap(key) {
+      activeMapLibreBasemap = key;
+      maplibreErrorCount = 0;
+      document.getElementById('maplibre-fallback-banner').classList.add('hidden');
+
+      document.querySelectorAll('.ml-basemap-btn').forEach(btn => {
+        const match = btn.getAttribute('data-basemap') === key;
+        btn.className = match
+          ? 'ml-basemap-btn px-2 py-1 text-[11px] font-medium rounded border border-navy bg-navy text-white transition'
+          : 'ml-basemap-btn px-2 py-1 text-[11px] font-medium rounded border border-hairline bg-white text-navy hover:border-navy transition';
+      });
+
+      if (maplibreMap) {
+        maplibreMap.setStyle(MAPLIBRE_STYLES[key]);
+        maplibreMap.once('styledata', () => maplibreMap.resize());
+        const names = { esri: 'Esri 典藏灰階', osm: 'OpenStreetMap 標準', usgs: 'USGS 美國地形圖' };
+        showEditorialToast(`已切換底圖：${names[key]}`);
+      }
+    }
+
+    function flyMapLibreZone(zone) {
+      initMapLibreLazy();
+      if (!maplibreMap) return;
+      if (zone === 'chicago') {
+        maplibreMap.flyTo({ center: [-87.888, 41.978], zoom: 11.7, speed: 1.4 });
+        showEditorialToast('已飛往芝加哥 ORD 與 Outlet 戰區');
+      } else if (zone === 'michigan') {
+        maplibreMap.flyTo({ center: [-85.20, 44.71], zoom: 8.5, speed: 1.4 });
+        showEditorialToast('已飛往北密 M-72 全線（TC ⇄ Camp Grayling）');
+      } else {
+        maplibreMap.flyTo({ center: [-85.622, 44.762], zoom: 14.3, speed: 1.4 });
+        showEditorialToast('已聚焦特拉佛斯城市中心散策圈');
+      }
+    }
+
+    // --- ENGINE 2: Google Maps Corridor Panoramas ---
+    function setGooglePanoView(key) {
+      activePanoKey = key;
+      const cfg = GOOGLE_PANO_VIEWS[key];
+      if (!cfg) return;
+
+      document.querySelectorAll('.pano-btn').forEach(btn => {
+        const match = btn.getAttribute('data-pano') === key;
+        btn.className = match
+          ? 'pano-btn px-2.5 py-1 text-[11px] font-medium rounded border border-navy bg-navy text-white transition'
+          : 'pano-btn px-2.5 py-1 text-[11px] font-medium rounded border border-hairline bg-white text-navy hover:border-navy transition';
+      });
+
+      const iframe = document.getElementById('gmap-pano-iframe');
+      const loader = document.getElementById('gmap-pano-loader');
+      document.getElementById('gmap-pano-ext-link').href = cfg.external;
+
+      loader.classList.remove('hidden');
+      iframe.onload = () => loader.classList.add('hidden');
+      iframe.src = cfg.embed;
+      setTimeout(() => loader.classList.add('hidden'), 1350);
+    }
+
+    // --- ENGINE 3: Native Hand-Drawn NPS-Style Interactive SVG Atlas ---
+    function inferSvgViewForLocation(loc) {
+      if (loc.region === 'chicago') return 'chicago_corridor';
+      if (['camp_grayling', 'camp_grayling_north', 'tvc', 'gt_mall_meijer', 'interlochen'].includes(loc.id)) {
+        return 'michigan_corridor';
+      }
+      return 'tc_downtown';
+    }
+
+    function setSvgView(viewKey) {
+      activeSvgView = viewKey;
+      document.querySelectorAll('.svg-view-btn').forEach(btn => {
+        const match = btn.getAttribute('data-svgview') === viewKey;
+        btn.className = match
+          ? 'svg-view-btn px-2.5 py-1 text-[11px] font-medium rounded border border-navy bg-navy text-white transition'
+          : 'svg-view-btn px-2.5 py-1 text-[11px] font-medium rounded border border-hairline bg-white text-navy hover:border-navy transition';
+      });
+      renderSvgAtlas();
+    }
+
+    const SVG_PLATES = {
+      michigan_corridor: {
+        title: 'NORTHERN MICHIGAN · UP NORTH & M-72 CORRIDOR',
+        subtitle: 'Traverse City — Interlochen — Kalkaska — Camp Grayling (50 mi)',
+        nodes: [
+          { id: 'clinch_park',         x: 168, y: 162, label: '西灣 / Clinch Park', dx: 0, dy: -15, anchor: 'middle' },
+          { id: 'parkplace_tc',        x: 184, y: 196, label: 'TC 市中心（連住 6 晚）', dx: -12, dy: 4, anchor: 'end' },
+          { id: 'village_commons',     x: 132, y: 230, label: '紅磚文創 / Stella', dx: -10, dy: 4, anchor: 'end' },
+          { id: 'gt_mall_meijer',      x: 196, y: 282, label: 'Mall & Meijer', dx: -10, dy: 4, anchor: 'end' },
+          { id: 'interlochen',         x: 92,  y: 334, label: 'Interlochen 藝術中心', dx: 12, dy: 4, anchor: 'start' },
+          { id: 'tvc',                 x: 266, y: 256, label: 'TVC 櫻桃之都機場', dx: 12, dy: 4, anchor: 'start' },
+          { id: 'camp_grayling',       x: 598, y: 284, label: 'Camp Grayling 主門', dx: 0, dy: 20, anchor: 'middle' },
+          { id: 'camp_grayling_north', x: 648, y: 178, label: '格雷林營北側訓練區', dx: 0, dy: -15, anchor: 'middle' }
+        ],
+        backdrop: `
+          <!-- West & East Grand Traverse Bay -->
+          <path d="M0,0 L392,0 L368,86 C352,138 330,176 298,194 C272,208 256,184 252,142 C248,96 262,54 274,16 L258,16 C238,70 218,128 218,166 C218,188 194,194 168,182 C130,166 106,124 94,68 L82,0 Z"
+                fill="#DAE5EC" stroke="#8CA6B8" stroke-width="1.2"/>
+          <path d="M252,142 C248,98 260,52 272,16 L259,16 C239,70 220,126 219,164 Z" fill="#EFEBE0" stroke="#A6834B" stroke-width="0.9"/>
+          <!-- Interlochen Pine Lakes -->
+          <ellipse cx="76" cy="340" rx="18" ry="11" fill="#DAE5EC" stroke="#8CA6B8" stroke-width="0.9"/>
+          <ellipse cx="106" cy="356" rx="14" ry="8" fill="#DAE5EC" stroke="#8CA6B8" stroke-width="0.9"/>
+          <!-- Subtle NPS Topographic Contours -->
+          <path d="M430,82 Q525,58 625,98 T740,136" fill="none" stroke="#E5DFD3" stroke-width="1" stroke-dasharray="4 3"/>
+          <path d="M410,342 Q535,368 655,332 T750,312" fill="none" stroke="#E5DFD3" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- Bay Typography -->
+          <text x="148" y="84" font-family="Playfair Display, serif" font-style="italic" font-size="13" fill="#4A6B82" text-anchor="middle">West Grand</text>
+          <text x="148" y="100" font-family="Playfair Display, serif" font-style="italic" font-size="13" fill="#4A6B82" text-anchor="middle">Traverse Bay</text>
+          <text x="314" y="90" font-family="Playfair Display, serif" font-style="italic" font-size="12" fill="#4A6B82" text-anchor="middle">East Bay</text>
+
+          <!-- M-72 E & US-31 Scenic Corridor -->
+          <path d="M92,334 L184,264 L184,196 L236,198 L302,222 L434,234 L598,284 L735,284"
+                fill="none" stroke="#162642" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.86"/>
+          <path d="M92,334 L184,264 L184,196 L236,198 L302,222 L434,234 L598,284 L735,284"
+                fill="none" stroke="#FAF8F3" stroke-width="1" stroke-dasharray="6 5"/>
+          <!-- I-75 Corridor -->
+          <path d="M626,30 L618,196 L604,390" fill="none" stroke="#9B2226" stroke-width="2.2" opacity="0.65"/>
+
+          <!-- Kalkaska Midpoint -->
+          <circle cx="434" cy="234" r="3.5" fill="#FAF8F3" stroke="#475569" stroke-width="1.2"/>
+          <text x="434" y="222" font-family="JetBrains Mono, monospace" font-size="9" fill="#475569" text-anchor="middle">KALKASKA</text>
+
+          <!-- Highway Shields -->
+          <rect x="342" y="216" width="40" height="18" rx="3" fill="#FFFFFF" stroke="#162642" stroke-width="1"/>
+          <text x="362" y="228" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#162642" text-anchor="middle">M-72 E</text>
+          <rect x="598" y="84" width="32" height="18" rx="3" fill="#9B2226"/>
+          <text x="614" y="96" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#FFFFFF" text-anchor="middle">I-75</text>
+
+          <!-- Camp Grayling Reservation Sketch -->
+          <rect x="546" y="144" width="160" height="172" rx="8" fill="#162642" fill-opacity="0.05" stroke="#162642" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="626" y="159" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#162642" text-anchor="middle" opacity="0.7">CAMP GRAYLING JMTC</text>
+        `
+      },
+
+      tc_downtown: {
+        title: 'DOWNTOWN TRAVERSE CITY · FRONT ST CULTURAL WALK',
+        subtitle: 'Historic Opera & Cinema · Main Street Books · 1884 Commons',
+        nodes: [
+          { id: 'clinch_park',      x: 416, y: 74,  label: 'Clinch Park 湖畔', dx: 0, dy: -15, anchor: 'middle' },
+          { id: 'indigo_tc',        x: 242, y: 102, label: 'Hotel Indigo 英迪格', dx: -12, dy: 4, anchor: 'end' },
+          { id: 'slabtown',         x: 104, y: 174, label: 'Slabtown 漢堡', dx: 0, dy: -15, anchor: 'middle' },
+          { id: 'north_peak',       x: 206, y: 174, label: 'North Peak 精釀', dx: 0, dy: -15, anchor: 'middle' },
+          { id: 'city_opera',       x: 312, y: 196, label: 'City Opera House', dx: 0, dy: 18, anchor: 'middle' },
+          { id: 'kilwins',          x: 368, y: 174, label: 'Kilwins 軟糖', dx: 0, dy: -15, anchor: 'middle' },
+          { id: 'cherry_republic',  x: 424, y: 196, label: 'Cherry Republic', dx: 0, dy: 18, anchor: 'middle' },
+          { id: 'state_theatre',    x: 482, y: 174, label: 'State Theatre 百年劇院', dx: 0, dy: -16, anchor: 'middle' },
+          { id: 'red_ginger',       x: 540, y: 196, label: 'Red Ginger 亞菜', dx: 0, dy: 18, anchor: 'middle' },
+          { id: 'horizon_books',    x: 598, y: 174, label: 'Horizon 書店', dx: 10, dy: -14, anchor: 'start' },
+          { id: 'parkplace_tc',     x: 486, y: 266, label: 'Park Place 飯店', dx: -12, dy: 4, anchor: 'end' },
+          { id: 'boardwalk_tc',     x: 596, y: 262, label: 'Boardwalk 公寓', dx: 12, dy: 4, anchor: 'start' },
+          { id: 'filling_station',  x: 650, y: 334, label: 'The Filling Station', dx: -12, dy: 4, anchor: 'end' },
+          { id: 'village_commons',  x: 158, y: 326, label: 'The Village 紅磚文創', dx: 0, dy: -15, anchor: 'middle' },
+          { id: 'trattoria_stella', x: 204, y: 364, label: 'Trattoria Stella 義式', dx: 12, dy: 4, anchor: 'start' }
+        ],
+        backdrop: `
+          <!-- West Bay Water -->
+          <path d="M0,0 L760,0 L760,92 C630,98 510,104 416,96 C305,88 180,106 0,118 Z"
+                fill="#DAE5EC" stroke="#8CA6B8" stroke-width="1.3"/>
+          <text x="588" y="48" font-family="Playfair Display, serif" font-style="italic" font-size="16" fill="#4A6B82" text-anchor="middle">West Grand Traverse Bay</text>
+
+          <!-- Boardman River -->
+          <path d="M368,94 C350,126 322,138 308,162 C292,190 330,224 415,228 C515,232 612,218 690,264 L760,295"
+                fill="none" stroke="#9BB9CC" stroke-width="11" stroke-linecap="round" opacity="0.65"/>
+
+          <!-- Grandview Pkwy -->
+          <line x1="0" y1="118" x2="760" y2="104" stroke="#475569" stroke-width="2.2" opacity="0.45"/>
+          <text x="74" y="111" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">GRANDVIEW PKWY (US-31)</text>
+
+          <!-- Main Street Highlight -->
+          <line x1="36" y1="184" x2="726" y2="184" stroke="#A6834B" stroke-width="4.5" opacity="0.45"/>
+          <line x1="36" y1="184" x2="726" y2="184" stroke="#162642" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="718" y="177" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#A6834B" text-anchor="end">MAIN ST · FRONT STREET</text>
+
+          <!-- State Street -->
+          <line x1="250" y1="264" x2="720" y2="264" stroke="#C8C1B4" stroke-width="2"/>
+          <text x="310" y="257" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">E. STATE STREET</text>
+
+          <!-- Cross Streets -->
+          <line x1="312" y1="108" x2="312" y2="385" stroke="#E5DFD3" stroke-width="1.3"/>
+          <line x1="482" y1="106" x2="482" y2="385" stroke="#E5DFD3" stroke-width="1.3"/>
+          <line x1="596" y1="104" x2="596" y2="385" stroke="#E5DFD3" stroke-width="1.3"/>
+
+          <!-- 1884 Historic Commons Inset -->
+          <rect x="44" y="294" width="290" height="96" rx="6" fill="#FFFFFF" fill-opacity="0.72" stroke="#A6834B" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="56" y="310" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#A6834B">1884 HISTORIC COMMONS (5 MIN SW)</text>
+        `
+      },
+
+      chicago_corridor: {
+        title: 'CHICAGO O’HARE · TRANSIT & ROSEMONT OUTLET ZONE',
+        subtitle: '12/5 Arrival Lodging · 12/12 Finale 18:15–20:00 Shopping Corridor',
+        nodes: [
+          { id: 'ord',             x: 200, y: 214, label: 'ORD 歐海爾國際機場（T1–T5）', dx: 0, dy: 22, anchor: 'middle' },
+          { id: 'hilton_ord',      x: 254, y: 172, label: 'Hilton ORD（航廈地下直通）', dx: 0, dy: -16, anchor: 'middle' },
+          { id: 'hgi_ord',         x: 506, y: 98,  label: 'Hilton Garden Inn（免費接駁）', dx: 0, dy: -16, anchor: 'middle' },
+          { id: 'fourpoints_ord',  x: 468, y: 342, label: 'Four Points 喜來登（精省首選）', dx: 0, dy: 20, anchor: 'middle' },
+          { id: 'fashion_outlets', x: 600, y: 214, label: 'Fashion Outlets of Chicago', dx: 0, dy: -18, anchor: 'middle' }
+        ],
+        backdrop: `
+          <!-- O'Hare Airfield Schematic -->
+          <rect x="64" y="102" width="234" height="214" rx="14" fill="#EFEBE0" stroke="#C8C1B4" stroke-width="1.2"/>
+          <line x1="92" y1="138" x2="270" y2="138" stroke="#FFFFFF" stroke-width="4"/>
+          <line x1="88" y1="280" x2="274" y2="280" stroke="#FFFFFF" stroke-width="4"/>
+          <line x1="112" y1="168" x2="180" y2="255" stroke="#FFFFFF" stroke-width="3"/>
+          <text x="148" y="126" font-family="JetBrains Mono, monospace" font-size="9" fill="#475569" text-anchor="middle">O'HARE AIRFIELD</text>
+
+          <!-- I-190 Express Link -->
+          <line x1="254" y1="214" x2="728" y2="214" stroke="#162642" stroke-width="3.2" opacity="0.82"/>
+          <line x1="254" y1="214" x2="728" y2="214" stroke="#FAF8F3" stroke-width="1" stroke-dasharray="6 4"/>
+          <!-- I-294 & River Rd -->
+          <path d="M518,30 L542,214 L520,395" fill="none" stroke="#9B2226" stroke-width="2.4" opacity="0.65"/>
+          <path d="M468,42 L486,214 L468,385" fill="none" stroke="#A6834B" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+          <!-- Shields -->
+          <rect x="374" y="204" width="44" height="19" rx="3" fill="#162642"/>
+          <text x="396" y="217" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#FFFFFF" text-anchor="middle">I-190</text>
+          <rect x="524" y="142" width="42" height="19" rx="3" fill="#9B2226"/>
+          <text x="545" y="155" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#FFFFFF" text-anchor="middle">I-294</text>
+
+          <!-- Golden Shopping Window Box -->
+          <rect x="504" y="244" width="212" height="58" rx="6" fill="#FFFFFF" stroke="#A6834B" stroke-width="1"/>
+          <text x="610" y="264" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#9B2226" text-anchor="middle">12/12 FINALE · 5–10 MIN DRIVE</text>
+          <text x="610" y="280" font-family="Noto Sans TC, sans-serif" font-size="10.5" fill="#162642" text-anchor="middle">18:15–20:00 全室內壓軸血拼</text>
+          <text x="610" y="294" font-family="Noto Sans TC, sans-serif" font-size="9.5" fill="#475569" text-anchor="middle">1F 禮賓台寄行李 → 20:30 T5 開櫃</text>
+        `
+      }
+    };
+
+    function renderSvgAtlas() {
+      const stage = document.getElementById('svg-atlas-stage');
+      const plate = SVG_PLATES[activeSvgView] || SVG_PLATES.michigan_corridor;
+
+      const nodesSvg = plate.nodes.map(n => {
+        const loc = LOCATIONS.find(l => l.id === n.id);
+        if (!loc) return '';
+        const cat = getCatStyle(loc.category);
+        const isSel = loc.id === selectedLocationId;
+        const safeTitle = escapeHtml(loc.nameZh).replace(/'/g, "\\'");
+        const safeSub = escapeHtml(loc.scheduleTag).replace(/'/g, "\\'");
+
+        return `
+          <g class="svg-pin"
+             onclick="selectLocation('${loc.id}', { toast: true })"
+             onmouseenter="showSvgTip('${safeTitle}', '${safeSub}')"
+             onmouseleave="hideSvgTip()">
+            <circle class="svg-pin-halo" cx="${n.x}" cy="${n.y}" r="${isSel ? 13 : 9}"
+                    fill="${isSel ? '#A6834B' : cat.dot}" fill-opacity="${isSel ? '0.24' : '0.12'}"
+                    stroke="${isSel ? '#A6834B' : cat.dot}" stroke-width="${isSel ? 1.8 : 0.85}" stroke-opacity="${isSel ? 0.95 : 0.45}"/>
+            <circle cx="${n.x}" cy="${n.y}" r="${isSel ? 6.5 : 5.2}" fill="${cat.dot}" stroke="#FFFFFF" stroke-width="2"/>
+            <text class="svg-pin-text" x="${n.x + n.dx}" y="${n.y + n.dy}"
+                  text-anchor="${n.anchor}"
+                  font-family="'Noto Sans TC', sans-serif"
+                  font-size="${isSel ? '11.2' : '10.2'}"
+                  font-weight="${isSel ? '600' : '500'}"
+                  fill="${isSel ? '#9B2226' : '#162642'}"
+                  paint-order="stroke" stroke="#FAF8F3" stroke-width="3.5" stroke-linejoin="round">
+              ${escapeHtml(n.label)}
+            </text>
+          </g>
+        `;
+      }).join('');
+
+      stage.innerHTML = `
+        <svg viewBox="0 0 760 420" class="w-full h-full block" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(plate.title)}">
+          <rect width="760" height="420" fill="#F8F5EE"/>
+          <g stroke="#E6E0D3" stroke-width="0.6">
+            <line x1="0" y1="105" x2="760" y2="105"/>
+            <line x1="0" y1="210" x2="760" y2="210"/>
+            <line x1="0" y1="315" x2="760" y2="315"/>
+            <line x1="190" y1="0" x2="190" y2="420"/>
+            <line x1="380" y1="0" x2="380" y2="420"/>
+            <line x1="570" y1="0" x2="570" y2="420"/>
+          </g>
+          ${plate.backdrop}
+          ${nodesSvg}
+          <rect x="8" y="8" width="744" height="404" fill="none" stroke="#162642" stroke-width="1" opacity="0.35"/>
+          <rect x="12" y="12" width="736" height="396" fill="none" stroke="#A6834B" stroke-width="0.6" opacity="0.55"/>
+
+          <!-- Bottom-Left NPS Cartouche -->
+          <g transform="translate(20, 366)">
+            <rect x="0" y="0" width="340" height="36" rx="4" fill="#FAF8F3" fill-opacity="0.95" stroke="#E5DFD3" stroke-width="1"/>
+            <text x="10" y="15" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600" fill="#162642" letter-spacing="0.4">${escapeHtml(plate.title)}</text>
+            <text x="10" y="29" font-family="Inter, sans-serif" font-size="9" fill="#475569">${escapeHtml(plate.subtitle)}</text>
+          </g>
+
+          <!-- Top-Right Compass Rose -->
+          <g transform="translate(716, 44)">
+            <circle cx="0" cy="0" r="19" fill="#FAF8F3" fill-opacity="0.94" stroke="#A6834B" stroke-width="0.9"/>
+            <polygon points="0,-13 3.2,0 0,3.5 -3.2,0" fill="#162642"/>
+            <polygon points="0,13 3.2,0 0,-3.5 -3.2,0" fill="#A6834B" opacity="0.5"/>
+            <text x="0" y="-14.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600" fill="#162642">N</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function showSvgTip(title, sub) {
+      document.getElementById('svg-tip-title').textContent = title;
+      document.getElementById('svg-tip-sub').textContent = sub;
+      document.getElementById('svg-hover-tip').classList.remove('hidden');
+    }
+
+    function hideSvgTip() {
+      document.getElementById('svg-hover-tip').classList.add('hidden');
+    }
+
+    function jumpToLocation(locId) {
+      setMapFilter('all');
+      const s = document.getElementById('atlas-search');
+      if (s) s.value = '';
+      renderDirectoryList();
+      switchPrimaryMode('modeA');
+      selectLocation(locId, { toast: true, scrollOnMobile: false });
+      const mapSec = document.getElementById('section-map');
+      if (mapSec) mapSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // 10. DAILY JOURNAL RENDERING (STAGE TABS)
+    // =========================================================================
+    const JOURNAL_STAGES = [
+      { id: 'all',    label: '全覽 (9 日程)' },
+      { id: 'stage1', label: '12/5–6 啟程進駐' },
+      { id: 'stage2', label: '12/7–9 議程與夜散策' },
+      { id: 'stage3', label: '12/10–11 閉幕與採買' },
+      { id: 'stage4', label: '12/12–14 室內文創與返臺' }
+    ];
+
+    function renderJournalTabs() {
+      const box = document.getElementById('journal-filter-tabs');
+      box.innerHTML = JOURNAL_STAGES.map(st => `
+        <button type="button" onclick="setJournalStage('${st.id}')"
+                class="px-3.5 py-1.5 text-xs rounded-lg border transition ${activeJournalStage === st.id
+                  ? 'border-navy bg-navy text-white font-medium'
+                  : 'border-hairline bg-white text-navy hover:border-navy'}">
+          ${escapeHtml(st.label)}
+        </button>
+      `).join('');
+    }
+
+    function setJournalStage(stageId) {
+      activeJournalStage = stageId;
+      renderJournalTabs();
+      renderJournalEntries();
+    }
+
+    function renderJournalEntries() {
+      const box = document.getElementById('journal-entries');
+      const rows = activeJournalStage === 'all'
+        ? JOURNAL_DAYS
+        : JOURNAL_DAYS.filter(d => d.stage === activeJournalStage);
+
+      box.innerHTML = rows.map(day => {
+        const pills = day.placeIds.map(pid => {
+          const loc = LOCATIONS.find(l => l.id === pid);
+          if (!loc) return '';
+          const cat = getCatStyle(loc.category);
+          return `
+            <button type="button" onclick="jumpToLocation('${loc.id}')"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline bg-parchment hover:border-navy hover:bg-linen text-xs text-navy transition">
+              <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${cat.dot};"></span>
+              <span class="font-serif font-medium">${escapeHtml(loc.nameZh)}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="fade-in bg-white border border-hairline rounded-xl overflow-hidden shadow-xs">
+            <div class="px-5 sm:px-6 py-4 bg-linen/65 border-b border-hairline flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+              <div class="flex flex-wrap items-baseline gap-2.5">
+                <span class="font-mono text-xs font-semibold text-crimson tracking-wider">${day.dayRoman}</span>
+                <h3 class="font-serif text-lg sm:text-xl font-semibold text-navy">${escapeHtml(day.title)}</h3>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span class="text-slateink">${escapeHtml(day.dateTW)}</span>
+                <span class="text-bronze">·</span>
+                <span class="text-navy font-medium">${escapeHtml(day.dateUS)}</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-hairline text-lakes text-[10px]">${escapeHtml(day.flightBadge)}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-hairline">
+              <div class="p-5 sm:p-6 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-navy flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-navy"></span>
+                  <span>公務議程與交通動線 · OFFICIAL DUTY</span>
+                </div>
+                <ul class="space-y-2 text-xs sm:text-sm text-[#334155] leading-relaxed">
+                  ${day.mission.map(t => `<li class="pl-3 border-l border-navy/30">${escapeHtml(t)}</li>`).join('')}
+                </ul>
+              </div>
+
+              <div class="p-5 sm:p-6 space-y-2.5 bg-parchment/45">
+                <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-bronze flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>
+                  <span>忙裡偷閒與北密夜散策 · UP NORTH LEISURE</span>
+                </div>
+                <ul class="space-y-2 text-xs sm:text-sm text-[#334155] leading-relaxed">
+                  ${day.leisure.map(t => `<li class="pl-3 border-l border-bronze/60">${escapeHtml(t)}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="px-5 sm:px-6 py-3 bg-white border-t border-hairline flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-slateink mr-1">點擊定位：</span>
+              ${pills}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. NORTHERN MICHIGAN HUMANITIES & POP CULTURE CHAPTER SWITCHER
+    // =========================================================================
+    function setCultureChapter(chapter) {
+      activeCultureChapter = chapter;
+      document.querySelectorAll('.culture-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-chapter') === chapter;
+        btn.className = active
+          ? 'culture-tab-btn px-3 py-1.5 text-xs font-medium rounded-md bg-navy text-white transition'
+          : 'culture-tab-btn px-3 py-1.5 text-xs font-medium rounded-md text-slateink hover:text-navy transition';
+      });
+      renderCultureEssays();
+    }
+
+    function renderCultureEssays() {
+      const grid = document.getElementById('culture-essays-grid');
+      const items = activeCultureChapter === 'all'
+        ? CULTURE_ESSAYS
+        : CULTURE_ESSAYS.filter(e => e.part === activeCultureChapter);
+
+      grid.innerHTML = items.map(essay => {
+        const isPop = essay.part === 'pop';
+        return `
+          <article class="fade-in bg-white border border-hairline rounded-xl p-6 flex flex-col justify-between hover:border-bronze transition shadow-xs">
+            <div>
+              <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
+                <span class="font-serif text-2xl font-semibold ${isPop ? 'text-crimson' : 'text-bronze'}">${essay.roman}</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded border ${isPop ? 'border-crimson/30 bg-crimson/5 text-crimson' : 'border-navy/25 bg-navy/5 text-navy'}">
+                  ${escapeHtml(essay.partBadge)}
+                </span>
+              </div>
+              <h3 class="font-serif text-lg font-semibold text-navy leading-snug">${escapeHtml(essay.title)}</h3>
+              <p class="font-mono text-[10px] uppercase tracking-wider text-slateink mt-1">${escapeHtml(essay.enTag)}</p>
+              <p class="mt-3.5 text-xs sm:text-sm text-[#334155] leading-relaxed">
+                ${escapeHtml(essay.body)}
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-hairline flex items-center justify-between text-[11px] font-mono">
+              <span class="text-slateink truncate pr-2">${escapeHtml(essay.locLabel)}</span>
+              <button type="button" onclick="jumpToLocation('${essay.locId}')"
+                      class="shrink-0 text-navy hover:text-crimson underline underline-offset-4 transition">
+                地圖定位 →
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 12. OFFICIAL EXCHANGE RATE, BANK OF TAIWAN LOOKUP & SYNCED BUDGET ENGINE
+    // =========================================================================
+    function updateFxPresetButtons(activeKey) {
+      document.querySelectorAll('.fx-preset-btn').forEach(btn => {
+        const match = btn.getAttribute('data-fxpreset') === activeKey;
+        btn.className = match
+          ? 'fx-preset-btn px-2.5 py-1.5 text-xs font-medium rounded-md border border-navy bg-navy text-white transition'
+          : 'fx-preset-btn px-2.5 py-1.5 text-xs font-medium rounded-md border border-hairline bg-white text-navy hover:border-navy transition';
+      });
+    }
+
+    function applyFxPreset(rate, presetKey) {
+      activeFxRate = rate;
+      document.getElementById('fx-rate-input').value = rate.toFixed(2);
+      updateFxPresetButtons(presetKey);
+      syncAllFxCalculations('usd');
+      showEditorialToast(`已套用匯率：1 USD = ${rate.toFixed(2)} TWD`);
+    }
+
+    function focusCustomFx() {
+      updateFxPresetButtons('custom');
+      const el = document.getElementById('fx-rate-input');
+      el.focus();
+      el.select();
+    }
+
+    function onRateInputChanged() {
+      const val = parseFloat(document.getElementById('fx-rate-input').value);
+      if (!isNaN(val) && val > 0) {
+        activeFxRate = val;
+        if (Math.abs(val - 34) < 0.001) updateFxPresetButtons('estimate');
+        else if (Math.abs(val - 32.85) < 0.001) updateFxPresetButtons('bot_sim');
+        else updateFxPresetButtons('custom');
+        syncAllFxCalculations('usd');
+      }
+    }
+
+    function onUsdInputChanged() {
+      const usd = parseFloat(document.getElementById('fx-usd-input').value);
+      if (!isNaN(usd) && usd >= 0) {
+        document.getElementById('fx-twd-input').value = Math.round(usd * activeFxRate);
+      } else {
+        document.getElementById('fx-twd-input').value = '';
+      }
+    }
+
+    function onTwdInputChanged() {
+      const twd = parseFloat(document.getElementById('fx-twd-input').value);
+      if (!isNaN(twd) && twd >= 0 && activeFxRate > 0) {
+        document.getElementById('fx-usd-input').value = (twd / activeFxRate).toFixed(2);
+      } else {
+        document.getElementById('fx-usd-input').value = '';
+      }
+    }
+
+    function setConverterUsd(amount, label) {
+      document.getElementById('fx-usd-input').value = amount;
+      onUsdInputChanged();
+      showEditorialToast(`已代入 ${label}（US$${amount.toLocaleString()}）`);
+    }
+
+    function syncAllFxCalculations(direction) {
+      document.getElementById('fx-active-badge').textContent = `1 USD = ${activeFxRate.toFixed(2)} TWD`;
+      document.getElementById('partb-rate-inline').textContent = activeFxRate.toFixed(2);
+      if (direction === 'usd') onUsdInputChanged();
+      else onTwdInputChanged();
+      renderBudgetAtelier();
+    }
+
+    async function fetchMarketIndicativeRate() {
+      const btnLabel = document.getElementById('fetch-rate-label');
+      const statusEl = document.getElementById('market-rate-status');
+      btnLabel.textContent = '擷取國際參考匯率中...';
+
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const twd = data?.rates?.TWD;
+        if (!twd || isNaN(twd)) throw new Error('Invalid TWD rate');
+
+        // Note: Bank of Taiwan cash selling rate is typically ~0.30-0.40 higher than interbank mid-rate
+        const indicativeRate = Number(twd.toFixed(2));
+        activeFxRate = indicativeRate;
+        document.getElementById('fx-rate-input').value = indicativeRate.toFixed(2);
+        updateFxPresetButtons('custom');
+        syncAllFxCalculations('usd');
+
+        statusEl.textContent = `已擷取國際市場參考中價：1 USD ≈ ${indicativeRate.toFixed(2)} TWD（僅供行前概估；正式核銷請依臺銀現金賣出價或結匯水單）`;
+        statusEl.classList.remove('hidden');
+        showEditorialToast(`已更新市場參考匯率：${indicativeRate.toFixed(2)} TWD`);
+      } catch (err) {
+        statusEl.textContent = '目前離線或跨域限制無法自動擷取國際匯率，請直接點擊左側「臺灣銀行即時牌告匯率」查詢並手動填入。';
+        statusEl.classList.remove('hidden');
+        showEditorialToast('無法連線國際參考匯率，請使用臺銀牌告連結查詢');
+      } finally {
+        btnLabel.textContent = '擷取國際參考匯率';
+      }
+    }
+
+    function renderBudgetAtelier() {
+      const chiHotels = LOCATIONS.filter(l => l.hotelZone === 'chi');
+      const tcHotels = LOCATIONS.filter(l => l.hotelZone === 'tc');
+
+      document.getElementById('budget-chi-selector').innerHTML = chiHotels.map(h => {
+        const sel = h.id === budgetChiId;
+        return `
+          <button type="button" onclick="selectBudgetOption('chi', '${h.id}')"
+                  class="text-left p-3.5 rounded-lg border transition flex flex-col justify-between ${sel
+                    ? 'border-navy bg-navy text-white shadow-sm'
+                    : 'border-hairline bg-parchment/70 text-navy hover:border-navy'}">
+            <div>
+              <div class="flex items-center justify-between text-[10px] font-mono ${sel ? 'text-bronze' : 'text-slateink'}">
+                <span>CHICAGO · 1 NIGHT</span>
+                ${sel ? '<span>★</span>' : ''}
+              </div>
+              <div class="mt-1.5 font-serif text-sm font-semibold leading-snug ${sel ? 'text-white' : 'text-navy'}">${escapeHtml(h.nameZh)}</div>
+              <div class="text-[10px] mt-0.5 truncate ${sel ? 'text-parchment/75' : 'text-slateink'}">${escapeHtml(h.nameEn)}</div>
+            </div>
+            <div class="mt-3 pt-2 border-t ${sel ? 'border-parchment/20 text-bronze' : 'border-hairline text-navy'} font-mono text-xs font-medium">
+              NT$${h.priceTotalTWD.toLocaleString()}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('budget-tc-selector').innerHTML = tcHotels.map(h => {
+        const sel = h.id === budgetTcId;
+        const perNight = Math.round(h.priceTotalTWD / 6);
+        return `
+          <button type="button" onclick="selectBudgetOption('tc', '${h.id}')"
+                  class="text-left p-3.5 rounded-lg border transition flex flex-col justify-between ${sel
+                    ? 'border-navy bg-navy text-white shadow-sm'
+                    : 'border-hairline bg-parchment/70 text-navy hover:border-navy'}">
+            <div>
+              <div class="flex items-center justify-between text-[10px] font-mono ${sel ? 'text-bronze' : 'text-slateink'}">
+                <span>TRAVERSE CITY · 6 NIGHTS</span>
+                ${sel ? '<span>★</span>' : ''}
+              </div>
+              <div class="mt-1.5 font-serif text-sm font-semibold leading-snug ${sel ? 'text-white' : 'text-navy'}">${escapeHtml(h.nameZh)}</div>
+              <div class="text-[10px] mt-0.5 truncate ${sel ? 'text-parchment/75' : 'text-slateink'}">${escapeHtml(h.nameEn)}</div>
+            </div>
+            <div class="mt-3 pt-2 border-t ${sel ? 'border-parchment/20' : 'border-hairline'}">
+              <div class="font-mono text-xs font-medium ${sel ? 'text-bronze' : 'text-navy'}">NT$${h.priceTotalTWD.toLocaleString()}</div>
+              <div class="font-mono text-[10px] ${sel ? 'text-parchment/75' : 'text-slateink'}">約 NT$${perNight.toLocaleString()} / 晚</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const chi = LOCATIONS.find(l => l.id === budgetChiId);
+      const tc = LOCATIONS.find(l => l.id === budgetTcId);
+
+      const allow7nTWD = Math.round(ALLOWANCE_7N_USD * activeFxRate);
+      const allowTotalTWD = Math.round(ALLOWANCE_TOTAL_USD * activeFxRate);
+      const totalHotelTWD = chi.priceTotalTWD + tc.priceTotalTWD;
+      const totalHotelUSD = Math.round(totalHotelTWD / activeFxRate);
+      const buffer7nTWD = allow7nTWD - totalHotelTWD;
+      const buffer7nUSD = Math.round(buffer7nTWD / activeFxRate);
+      const grandRemainTWD = allowTotalTWD - totalHotelTWD;
+      const grandRemainUSD = Math.round(grandRemainTWD / activeFxRate);
+      const pct = Math.min(100, Math.max(0, (totalHotelTWD / allow7nTWD) * 100));
+
+      document.getElementById('ledger-allow7n-twd').textContent = `NT$${allow7nTWD.toLocaleString()}`;
+      document.getElementById('ledger-allowtotal-twd').textContent = `NT$${allowTotalTWD.toLocaleString()}`;
+      document.getElementById('ledger-hotel-twd').textContent = `NT$${totalHotelTWD.toLocaleString()}`;
+      document.getElementById('ledger-hotel-usd').textContent = `≈ US$${totalHotelUSD.toLocaleString()}`;
+      document.getElementById('ledger-buffer-twd').textContent = `NT$${buffer7nTWD.toLocaleString()}`;
+      document.getElementById('ledger-buffer-usd').textContent = `≈ US$${buffer7nUSD.toLocaleString()}`;
+      document.getElementById('ledger-pct-text').textContent = `${pct.toFixed(1)}%`;
+      document.getElementById('ledger-remain-pct').textContent = `${(100 - pct).toFixed(1)}%`;
+      document.getElementById('ledger-progress-bar').style.width = `${pct.toFixed(1)}%`;
+      document.getElementById('ledger-grand-remain').textContent = `NT$${grandRemainTWD.toLocaleString()} (US$${grandRemainUSD.toLocaleString()})`;
+
+      const tier = document.getElementById('budget-tier-label');
+      tier.textContent = pct <= 32 ? '極致精省配置' : pct <= 44 ? '穩健商務配置' : '水岸尊榮配置';
+    }
+
+    function selectBudgetOption(zone, id) {
+      if (zone === 'chi') budgetChiId = id;
+      else budgetTcId = id;
+      renderBudgetAtelier();
+    }
+
+    function jumpToBudgetHotel(zone) {
+      jumpToLocation(zone === 'chi' ? budgetChiId : budgetTcId);
+    }
+
+    // =========================================================================
+    // 13. INTERACTIVE 12-ITEM CHECKLIST WITH LOCALSTORAGE
+    // =========================================================================
+    function loadChecklist() {
+      try {
+        const raw = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+        if (raw) checklistState = JSON.parse(raw) || {};
+      } catch (e) {
+        checklistState = {};
+      }
+    }
+
+    function saveChecklist() {
+      try {
+        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(checklistState));
+      } catch (e) {}
+    }
+
+    function getAllChecklistIds() {
+      return CHECKLIST_COLUMNS.flatMap(c => c.items.map(i => i.id));
+    }
+
+    function renderChecklist() {
+      const grid = document.getElementById('readiness-grid');
+      grid.innerHTML = CHECKLIST_COLUMNS.map(col => `
+        <div class="bg-white border border-hairline rounded-xl overflow-hidden flex flex-col shadow-xs">
+          <div class="px-5 py-3.5 bg-linen/70 border-b border-hairline">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-bronze">${col.roman}. ${col.subtitle}</div>
+            <h3 class="font-serif text-base font-semibold text-navy mt-0.5">${escapeHtml(col.title)}</h3>
+          </div>
+          <div class="p-4 space-y-2.5 flex-1">
+            ${col.items.map(item => {
+              const checked = !!checklistState[item.id];
+              return `
+                <label class="flex items-start gap-3 p-2.5 rounded-lg border transition cursor-pointer select-none ${checked
+                  ? 'border-bronze/55 bg-parchment'
+                  : 'border-hairline bg-white hover:border-navy/40'}">
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')"
+                         class="mt-0.5 w-4 h-4 accent-navy cursor-pointer shrink-0" />
+                  <div class="text-xs leading-relaxed">
+                    <div class="font-medium ${checked ? 'line-through text-slateink' : 'text-navy'}">${escapeHtml(item.text)}</div>
+                    <div class="text-[11px] text-slateink mt-0.5">${escapeHtml(item.note)}</div>
+                  </div>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      updateChecklistProgress();
+    }
+
+    function toggleChecklistItem(id) {
+      checklistState[id] = !checklistState[id];
+      saveChecklist();
+      renderChecklist();
+
+      const ids = getAllChecklistIds();
+      const done = ids.filter(k => checklistState[k]).length;
+      if (done === ids.length) {
+        showEditorialToast('MISSION READY · 12 項整備全數達成！');
+      }
+    }
+
+    function updateChecklistProgress() {
+      const ids = getAllChecklistIds();
+      const done = ids.filter(k => checklistState[k]).length;
+      const pct = Math.round((done / ids.length) * 100);
+
+      document.getElementById('readiness-counter').textContent = `${done} / ${ids.length} (${pct}%)`;
+      document.getElementById('readiness-bar').style.width = `${pct}%`;
+      document.getElementById('mission-ready-seal').classList.toggle('hidden', done !== ids.length);
+    }
+
+    function handleReadinessReset() {
+      const btn = document.getElementById('btn-reset-readiness');
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = '再點一次確認重設';
+        btn.className = 'px-3 py-1.5 text-xs border border-crimson bg-crimson text-white rounded-lg transition';
+        setTimeout(() => {
+          if (resetArmed) {
+            resetArmed = false;
+            btn.textContent = '重設清單';
+            btn.className = 'px-3 py-1.5 text-xs border border-hairline bg-white hover:border-crimson hover:text-crimson text-slateink rounded-lg transition';
+          }
+        }, 3500);
+        return;
+      }
+
+      resetArmed = false;
+      checklistState = {};
+      saveChecklist();
+      renderChecklist();
+      btn.textContent = '重設清單';
+      btn.className = 'px-3 py-1.5 text-xs border border-hairline bg-white hover:border-crimson hover:text-crimson text-slateink rounded-lg transition';
+      showEditorialToast('已重設雪地與核銷整備清單');
+    }
+
+    // =========================================================================
+    // 14. SCROLL SPY & INITIALIZATION
+    // =========================================================================
+    function initScrollSpy() {
+      const sectionIds = ['section-map', 'section-journal', 'section-culture', 'section-finance', 'section-checklist'];
+      const links = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        let activeId = sectionIds[0];
+        const offset = window.scrollY + 150;
+        sectionIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= offset) activeId = id;
+        });
+        links.forEach(link => {
+          const isMatch = link.getAttribute('href') === `#${activeId}`;
+          link.classList.toggle('text-navy', isMatch);
+          link.classList.toggle('border-crimson', isMatch);
+          link.classList.toggle('text-slateink', !isMatch);
+          link.classList.toggle('border-transparent', !isMatch);
+        });
+      }, { passive: true });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadChecklist();
+      updateWorldClocks();
+      setInterval(updateWorldClocks, 1000);
+
+      renderDirectoryList();
+      selectLocation('camp_grayling', { scrollOnMobile: false });
+      renderJournalTabs();
+      renderJournalEntries();
+      renderCultureEssays();
+      syncAllFxCalculations('usd');
+      renderChecklist();
+      initScrollSpy();
+    });
+
+    window.addEventListener('resize', () => {
+      if (maplibreMap && activePrimaryMode === 'modeB' && activeModeBEngine === 'maplibre') {
+        maplibreMap.resize();
+      }
+    });
+  </script>
+</body>
+</html>
